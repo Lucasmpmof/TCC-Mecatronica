@@ -76,6 +76,30 @@ class FirebaseService
         }
     }
 
+    public function listarFila(): array
+    {
+        if ($this->baseUrl === '' || empty($this->secret)) {
+            return [];
+        }
+
+        try {
+            $response = Http::get("{$this->baseUrl}/fila.json?auth={$this->secret}");
+
+            if ($response->successful()) {
+                return $response->json() ?? [];
+            }
+
+            Log::warning('[Firebase] Falha ao listar fila', [
+                'status' => $response->status(),
+                'body' => $response->body(),
+            ]);
+        } catch (\Throwable $e) {
+            Log::error('[Firebase] Excecao ao listar fila', ['msg' => $e->getMessage()]);
+        }
+
+        return [];
+    }
+
     public function removerDaFila(string $firebaseKey): void
     {
         if ($this->baseUrl === '' || empty($this->secret)) {

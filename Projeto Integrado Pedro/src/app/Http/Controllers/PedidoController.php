@@ -12,6 +12,34 @@ class PedidoController extends Controller
 {
     public function __construct(private FirebaseService $firebase) {}
 
+    private function sincronizarStatusFirebase(): void
+    {
+        foreach ($this->firebase->listarFila() as $firebaseKey => $item) {
+            $pedidoId = $item['pedido_id'] ?? null;
+            $status = $item['status'] ?? null;
+
+            if (!$pedidoId || !in_array($status, ['concluido', 'erro'], true)) {
+                continue;
+            }
+
+            $pedido = Pedido::find($pedidoId);
+
+            if (!$pedido) {
+                continue;
+            }
+
+            $pedido->update([
+                'status' => $status,
+                'firebase_key' => $pedido->firebase_key ?: $firebaseKey,
+                'erro_msg' => $item['erro_msg'] ?? $pedido->erro_msg,
+            ]);
+
+            if ($status === 'concluido') {
+                $this->firebase->removerDaFila($firebaseKey);
+            }
+        }
+    }
+
     public function listarProdutos(): JsonResponse
     {
         $produtos = Produto::ativosAutomacao()
@@ -57,8 +85,7 @@ class PedidoController extends Controller
             ]);
         } else {
             $pedido->update([
-                'status' => 'erro',
-                'erro_msg' => 'Falha ao publicar no Firebase',
+                'erro_msg' => 'Firebase nao configurado ou falha ao publicar; pedido mantido no MySQL',
             ]);
         }
 
@@ -93,8 +120,41 @@ class PedidoController extends Controller
         return response()->json(['ok' => true]);
     }
 
+    public function proximoPedidoEsp32(string $dispositivo): JsonResponse
+    {
+        $pedido = Pedido::with('produto')
+            ->whereIn('status', ['novo', 'enviado_firebase'])
+            ->orderBy('criado_em_pedido')
+            ->first();
+
+        if (!$pedido) {
+            return response()->json([
+                'pendente' => false,
+                'dispositivo_id' => $dispositivo,
+            ]);
+        }
+
+        $pedido->update(['status' => 'executando']);
+
+        if ($pedido->firebase_key) {
+            $this->firebase->atualizarStatus($pedido->firebase_key, 'executando');
+        }
+
+        return response()->json([
+            'pendente' => true,
+            'dispositivo_id' => $dispositivo,
+            'pedido_id' => $pedido->id_pedido,
+            'produto' => $pedido->produto?->slug_produto,
+            'produto_nome' => $pedido->produto?->nome_produto,
+            'servo' => (int) ($pedido->produto?->servo_num ?? 0),
+            'quantidade' => (int) $pedido->quantidade,
+        ]);
+    }
+
     public function dashboard(Request $request): JsonResponse
     {
+        $this->sincronizarStatusFirebase();
+
         $periodo = $request->query('periodo', 'mes');
         $inicio = match ($periodo) {
             'hoje' => now()->startOfDay(),
@@ -141,6 +201,8 @@ class PedidoController extends Controller
 
     public function listar(Request $request): JsonResponse
     {
+        $this->sincronizarStatusFirebase();
+
         $perPage = min((int) $request->query('per_page', 20), 500);
 
         $pedidos = Pedido::with('produto')
