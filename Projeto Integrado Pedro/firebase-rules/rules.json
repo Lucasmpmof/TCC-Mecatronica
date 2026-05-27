@@ -1,0 +1,26 @@
+{
+  "rules": {
+    "fila": {
+      ".read": true,
+      ".write": true,
+      "$pedidoKey": {
+        ".validate": "newData.hasChildren(['produto','quantidade','servo','pedido_id','status','timestamp'])",
+        "status": {
+          ".validate": "newData.val() === 'aguardando' || newData.val() === 'executando' || newData.val() === 'concluido' || newData.val() === 'erro'"
+        },
+        "servo": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+        },
+        "quantidade": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 99"
+        },
+        "pedido_id": {
+          ".validate": "newData.isNumber()"
+        },
+        "timestamp": {
+          ".validate": "newData.isNumber()"
+        }
+      }
+    }
+  }
+}

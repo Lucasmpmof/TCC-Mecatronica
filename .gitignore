@@ -1,0 +1,6 @@
+api/.env
+api/.venv/
+Projeto MySQL/api/.env
+Projeto MySQL/api/.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,29 @@
+{
+  "folders": [
+    {
+      "name": "Projeto MySQL",
+      "path": "."
+    },
+    {
+      "name": "API Python",
+      "path": "api"
+    },
+    {
+      "name": "ESP32 PlatformIO",
+      "path": "esp32"
+    }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "${workspaceFolder:API Python}/.venv/Scripts/python.exe",
+    "files.associations": {
+      "*.ino": "cpp"
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "platformio.platformio-ide",
+      "wokwi.wokwi-vscode"
+    ]
+  }
+}
