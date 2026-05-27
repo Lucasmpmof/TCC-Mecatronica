@@ -2,5 +2,11 @@ api/.env
 api/.venv/
 Projeto MySQL/api/.env
 Projeto MySQL/api/.venv/
+Projeto Integrado Pedro/src/vendor/
+Projeto Integrado Pedro/src/node_modules/
+Projeto Integrado Pedro/src/.env
+Projeto Integrado Pedro/src/storage/logs/
+Projeto Integrado Pedro/src/bootstrap/cache/*.php
 __pycache__/
 *.pyc
+*.log

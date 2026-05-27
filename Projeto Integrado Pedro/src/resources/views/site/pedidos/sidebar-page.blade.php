@@ -5,7 +5,7 @@
                 <div class="our-shop">
                     <div class="shop-upper-box clearfix">
                         <div class="items-label">
-                            Produtos integrados ao ESP32
+                            Produtos disponiveis
                         </div>
                     </div>
 
@@ -28,7 +28,7 @@
                                                 class="theme-btn btn-criar-pedido"
                                                 data-produto="{{ $produto->slug_produto }}"
                                             >
-                                                Enviar para ESP32
+                                                Fazer pedido
                                             </button>
                                         </div>
                                     </div>
@@ -51,13 +51,12 @@
                                                 >
                                             </label>
                                         </div>
-                                        <small>Servo {{ $produto->servo_num }}</small>
                                     </div>
                                 </div>
                             </div>
                         @empty
                             <div class="col-12">
-                                <p>Nenhum produto habilitado para automação. Rode o schema de integração.</p>
+                                <p>Nenhum produto disponivel para pedido no momento.</p>
                             </div>
                         @endforelse
                     </div>
@@ -69,13 +68,9 @@
                     <div class="sticky-sidebar">
                         <div class="sidebar-widget cart-widget">
                             <div class="widget-content">
-                                <h3 class="widget-title">Fluxo do pedido</h3>
-                                <ol>
-                                    <li>Laravel salva no MySQL.</li>
-                                    <li>Laravel publica na fila do Firebase.</li>
-                                    <li>ESP32 le a fila e aciona o servo.</li>
-                                    <li>ESP32 avisa o Laravel quando concluir.</li>
-                                </ol>
+                                <h3 class="widget-title">Seu pedido</h3>
+                                <p>Escolha um produto, informe a quantidade e confirme o pedido.</p>
+                                <p>Assim que ele for recebido, a equipe prepara tudo para voce.</p>
                             </div>
                         </div>
                     </div>
@@ -117,7 +112,7 @@ document.querySelectorAll('.btn-criar-pedido').forEach((button) => {
             }
 
             feedback.className = 'alert alert-success';
-            feedback.textContent = `Pedido ${data.id} criado com status: ${data.status}`;
+            feedback.textContent = `Pedido recebido com sucesso! Numero do pedido: ${data.id}`;
         } catch (error) {
             feedback.className = 'alert alert-danger';
             feedback.textContent = error.message;

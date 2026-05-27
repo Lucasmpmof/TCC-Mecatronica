@@ -1,363 +1,213 @@
-@extends('layout.admin')
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Painel Executivo - TCC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ asset('tcc-dashboard/style.css') }}" />
+  </head>
+  <body>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">T</div>
+        <span class="logo-text">TCC<em>Panel</em></span>
+      </div>
 
-@section('content')
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="visao">
+          <span class="nav-icon">01</span>
+          <span class="nav-label">Visao Geral</span>
+        </button>
+        <button class="nav-item" data-tab="vendas">
+          <span class="nav-icon">02</span>
+          <span class="nav-label">Vendas</span>
+        </button>
+        <button class="nav-item" data-tab="produtos">
+          <span class="nav-icon">03</span>
+          <span class="nav-label">Produtos</span>
+        </button>
+        <button class="nav-item" data-tab="servos">
+          <span class="nav-icon">04</span>
+          <span class="nav-label">Servos</span>
+        </button>
+      </nav>
 
-<!--begin::App Content Header-->
-<div class="app-content-header">
-    <!--begin::Container-->
-    <div class="container-fluid">
-        <!--begin::Row-->
-        <div class="row">
-            <div class="col-sm-6">
-                <h3 class="mb-0">Dashboard</h3>
-            </div>
-            <div class="col-sm-6">
-                <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
-                </ol>
-            </div>
+      <div class="sidebar-footer">
+        <a class="conn-pill" href="{{ route('home') }}">
+          <span class="conn-dot ok"></span>
+          <span>voltar ao site</span>
+        </a>
+        <div class="conn-pill" id="conn-pill">
+          <span class="conn-dot" id="conn-dot"></span>
+          <span id="conn-txt">conectando...</span>
         </div>
-        <!--end::Row-->
+      </div>
+    </aside>
+
+    <div class="layout">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="burger" id="burger" aria-label="Menu">☰</button>
+          <div>
+            <h1 class="page-title" id="page-title">Visao Geral</h1>
+            <p class="page-sub" id="page-sub">Resumo executivo do negocio</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="period-group">
+            <button class="pbtn active" data-p="hoje">Hoje</button>
+            <button class="pbtn" data-p="semana">Semana</button>
+            <button class="pbtn" data-p="mes">Mes</button>
+            <button class="pbtn" data-p="total">Total</button>
+          </div>
+          <div class="live-badge">
+            <span class="live-pulse"></span>
+            Ao vivo
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="tab-panel active" id="tab-visao">
+          <div class="insight-bar" id="insight-bar">
+            <span class="insight-icon">*</span>
+            <span id="insight-txt">Analisando dados...</span>
+          </div>
+
+          <div class="kpi-grid" id="kpi-grid"></div>
+
+          <div class="charts-row">
+            <div class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Receita x Lucro</div>
+                  <div class="card-sub" id="chart-period-lbl">evolucao no periodo</div>
+                </div>
+                <div class="legend-inline" id="legend-line"></div>
+              </div>
+              <div class="chart-wrap" style="height: 240px">
+                <canvas id="lineChart"></canvas>
+              </div>
+            </div>
+            <div class="card chart-card chart-card--sm">
+              <div class="card-head">
+                <div class="card-title">Distribuicao</div>
+              </div>
+              <div class="chart-wrap" style="height: 180px">
+                <canvas id="doughnut"></canvas>
+              </div>
+              <div id="donut-legend" class="donut-legend"></div>
+            </div>
+          </div>
+
+          <div class="bottom-row">
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Ranking de Produtos</div>
+              </div>
+              <div id="prod-ranking"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Pedidos Recentes</div>
+                <span class="card-badge" id="pending-count"></span>
+              </div>
+              <div id="queue-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-vendas">
+          <div class="card" style="margin-bottom: 16px">
+            <div class="card-head">
+              <div class="card-title">Historico de Vendas</div>
+              <div style="display: flex; gap: 8px; align-items: center">
+                <input
+                  class="search-input"
+                  id="search-vendas"
+                  placeholder="Buscar produto..."
+                  oninput="renderVendasTable()"
+                />
+                <select
+                  class="search-input"
+                  id="filter-status"
+                  onchange="renderVendasTable()"
+                  style="width: auto; cursor: pointer"
+                >
+                  <option value="">Todos os status</option>
+                  <option value="pendente">Pendente</option>
+                  <option value="finalizado">Finalizado</option>
+                  <option value="erro">Erro</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="vendas-table">
+                <thead>
+                  <tr>
+                    <th onclick="sortTable('id')">ID</th>
+                    <th onclick="sortTable('label')">Produto</th>
+                    <th onclick="sortTable('quantidade')">Qtd</th>
+                    <th onclick="sortTable('receita')">Receita</th>
+                    <th onclick="sortTable('lucro')">Lucro</th>
+                    <th onclick="sortTable('margem')">Margem</th>
+                    <th onclick="sortTable('status')">Status</th>
+                    <th onclick="sortTable('createdAt')">Data/Hora</th>
+                  </tr>
+                </thead>
+                <tbody id="vendas-tbody"></tbody>
+              </table>
+            </div>
+            <div class="table-footer" id="table-footer"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Receita por Produto no Periodo</div>
+            </div>
+            <div class="chart-wrap" style="height: 220px">
+              <canvas id="barChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-produtos">
+          <div class="prod-cards-grid" id="prod-cards"></div>
+          <div class="card" style="margin-top: 16px">
+            <div class="card-head">
+              <div class="card-title">Lucro x Receita por Produto</div>
+            </div>
+            <div class="chart-wrap" style="height: 220px">
+              <canvas id="lucroChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-servos">
+          <div class="insight-bar">
+            <span class="insight-icon">*</span>
+            <span>Cada servo motor e acionado uma vez por unidade do produto correspondente.</span>
+          </div>
+          <div class="servo-big-grid" id="servo-big-grid"></div>
+          <div class="card" style="margin-top: 16px">
+            <div class="card-head">
+              <div class="card-title">Historico de Acionamentos</div>
+            </div>
+            <div class="chart-wrap" style="height: 220px">
+              <canvas id="servoChart"></canvas>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
-    <!--end::Container-->
-</div>
-<!--end::App Content Header-->
-<!--begin::App Content-->
-<div class="app-content">
-    <!--begin::Container-->
-    <div class="container-fluid">
-        <!--begin::Row-->
-        <div class="row">
-            <!--begin::Col-->
-            <div class="col-lg-3 col-6">
-                <!--begin::Small Box Widget 1-->
-                <div class="small-box text-bg-primary">
-                    <div class="inner">
-                        <h3>150</h3>
 
-                        <p>New Orders</p>
-                    </div>
-                    <svg
-                        class="small-box-icon"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                        xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true">
-                        <path
-                            d="M2.25 2.25a.75.75 0 000 1.5h1.386c.17 0 .318.114.362.278l2.558 9.592a3.752 3.752 0 00-2.806 3.63c0 .414.336.75.75.75h15.75a.75.75 0 000-1.5H5.378A2.25 2.25 0 017.5 15h11.218a.75.75 0 00.674-.421 60.358 60.358 0 002.96-7.228.75.75 0 00-.525-.965A60.864 60.864 0 005.68 4.509l-.232-.867A1.875 1.875 0 003.636 2.25H2.25zM3.75 20.25a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM16.5 20.25a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0z"></path>
-                    </svg>
-                    <a
-                        href="#"
-                        class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
-                        More info <i class="bi bi-link-45deg"></i>
-                    </a>
-                </div>
-                <!--end::Small Box Widget 1-->
-            </div>
-            <!--end::Col-->
-            <div class="col-lg-3 col-6">
-                <!--begin::Small Box Widget 2-->
-                <div class="small-box text-bg-success">
-                    <div class="inner">
-                        <h3>53<sup class="fs-5">%</sup></h3>
-
-                        <p>Bounce Rate</p>
-                    </div>
-                    <svg
-                        class="small-box-icon"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                        xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true">
-                        <path
-                            d="M18.375 2.25c-1.035 0-1.875.84-1.875 1.875v15.75c0 1.035.84 1.875 1.875 1.875h.75c1.035 0 1.875-.84 1.875-1.875V4.125c0-1.036-.84-1.875-1.875-1.875h-.75zM9.75 8.625c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 01-1.875-1.875V8.625zM3 13.125c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v6.75c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 013 19.875v-6.75z"></path>
-                    </svg>
-                    <a
-                        href="#"
-                        class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
-                        More info <i class="bi bi-link-45deg"></i>
-                    </a>
-                </div>
-                <!--end::Small Box Widget 2-->
-            </div>
-            <!--end::Col-->
-            <div class="col-lg-3 col-6">
-                <!--begin::Small Box Widget 3-->
-                <div class="small-box text-bg-warning">
-                    <div class="inner">
-                        <h3>44</h3>
-
-                        <p>User Registrations</p>
-                    </div>
-                    <svg
-                        class="small-box-icon"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                        xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true">
-                        <path
-                            d="M6.25 6.375a4.125 4.125 0 118.25 0 4.125 4.125 0 01-8.25 0zM3.25 19.125a7.125 7.125 0 0114.25 0v.003l-.001.119a.75.75 0 01-.363.63 13.067 13.067 0 01-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 01-.364-.63l-.001-.122zM19.75 7.5a.75.75 0 00-1.5 0v2.25H16a.75.75 0 000 1.5h2.25v2.25a.75.75 0 001.5 0v-2.25H22a.75.75 0 000-1.5h-2.25V7.5z"></path>
-                    </svg>
-                    <a
-                        href="#"
-                        class="small-box-footer link-dark link-underline-opacity-0 link-underline-opacity-50-hover">
-                        More info <i class="bi bi-link-45deg"></i>
-                    </a>
-                </div>
-                <!--end::Small Box Widget 3-->
-            </div>
-            <!--end::Col-->
-            <div class="col-lg-3 col-6">
-                <!--begin::Small Box Widget 4-->
-                <div class="small-box text-bg-danger">
-                    <div class="inner">
-                        <h3>65</h3>
-
-                        <p>Unique Visitors</p>
-                    </div>
-                    <svg
-                        class="small-box-icon"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                        xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true">
-                        <path
-                            clip-rule="evenodd"
-                            fill-rule="evenodd"
-                            d="M2.25 13.5a8.25 8.25 0 018.25-8.25.75.75 0 01.75.75v6.75H18a.75.75 0 01.75.75 8.25 8.25 0 01-16.5 0z"></path>
-                        <path
-                            clip-rule="evenodd"
-                            fill-rule="evenodd"
-                            d="M12.75 3a.75.75 0 01.75-.75 8.25 8.25 0 018.25 8.25.75.75 0 01-.75.75h-7.5a.75.75 0 01-.75-.75V3z"></path>
-                    </svg>
-                    <a
-                        href="#"
-                        class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
-                        More info <i class="bi bi-link-45deg"></i>
-                    </a>
-                </div>
-                <!--end::Small Box Widget 4-->
-            </div>
-            <!--end::Col-->
-        </div>
-        <!--end::Row-->
-        <!--begin::Row-->
-        <div class="row">
-            <!-- Start col -->
-            <div class="col-lg-12 connectedSortable">
-                <div class="card mb-4">
-                    <div class="card-header">
-                        <h3 class="card-title">Sales Value</h3>
-                    </div>
-
-                    <div class="card-body">
-                        <div id="revenue-chart"></div>
-                    </div>
-                </div>
-                <!-- /.card -->
-
-
-            </div>
-            <!-- /.Start col -->
-
-            <!-- Start col -->
-
-            <!-- /.Start col -->
-        </div>
-        <!-- /.row (main row) -->
-    </div>
-    <!--end::Container-->
-</div>
-<!--end::App Content-->
-
-@endsection
-
-@stack('plugins')
-@stack('scripts')
-
-@push('plugins')
-
- <!-- sortablejs -->
-    <script
-        src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"
-        crossorigin="anonymous"></script>
-
-    <!-- sortablejs -->
-    <script>
-        new Sortable(document.querySelector('.connectedSortable'), {
-            group: 'shared',
-            handle: '.card-header',
-        });
-
-        const cardHeaders = document.querySelectorAll('.connectedSortable .card-header');
-        cardHeaders.forEach((cardHeader) => {
-            cardHeader.style.cursor = 'move';
-        });
-    </script>
-
-    <!-- apexcharts -->
-    <script
-        src="https://cdn.jsdelivr.net/npm/apexcharts@3.37.1/dist/apexcharts.min.js"
-        integrity="sha256-+vh8GkaU7C9/wbSLIcwq82tQ2wTf44aOHA8HlBMwRI8="
-        crossorigin="anonymous"></script>
-
-    <!-- ChartJS -->
-    <script>
-        // NOTICE!! DO NOT USE ANY OF THIS JAVASCRIPT
-        // IT'S ALL JUST JUNK FOR DEMO
-        // ++++++++++++++++++++++++++++++++++++++++++
-
-        const sales_chart_options = {
-            series: [{
-                    name: 'Digital Goods',
-                    data: [28, 48, 40, 19, 86, 27, 90],
-                },
-                {
-                    name: 'Electronics',
-                    data: [65, 59, 80, 81, 56, 55, 40],
-                },
-            ],
-            chart: {
-                height: 300,
-                type: 'area',
-                toolbar: {
-                    show: false,
-                },
-            },
-            legend: {
-                show: false,
-            },
-            colors: ['#0d6efd', '#20c997'],
-            dataLabels: {
-                enabled: false,
-            },
-            stroke: {
-                curve: 'smooth',
-            },
-            xaxis: {
-                type: 'datetime',
-                categories: [
-                    '2023-01-01',
-                    '2023-02-01',
-                    '2023-03-01',
-                    '2023-04-01',
-                    '2023-05-01',
-                    '2023-06-01',
-                    '2023-07-01',
-                ],
-            },
-            tooltip: {
-                x: {
-                    format: 'MMMM yyyy',
-                },
-            },
-        };
-
-        const sales_chart = new ApexCharts(
-            document.querySelector('#revenue-chart'),
-            sales_chart_options,
-        );
-        sales_chart.render();
-    </script>
-
-
-    <!-- jsvectormap -->
-    <script
-        src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/js/jsvectormap.min.js"
-        integrity="sha256-/t1nN2956BT869E6H4V1dnt0X5pAQHPytli+1nTZm2Y="
-        crossorigin="anonymous"></script>
-    <script
-        src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js"
-        integrity="sha256-XPpPaZlU8S/HWf7FZLAncLg2SAkP8ScUTII89x9D3lY="
-        crossorigin="anonymous"></script>
-
-    <!-- jsvectormap -->
-    <script>
-        // World map by jsVectorMap
-        new jsVectorMap({
-            selector: '#world-map',
-            map: 'world',
-        });
-
-        // Sparkline charts
-        const option_sparkline1 = {
-            series: [{
-                data: [1000, 1200, 920, 927, 931, 1027, 819, 930, 1021],
-            }, ],
-            chart: {
-                type: 'area',
-                height: 50,
-                sparkline: {
-                    enabled: true,
-                },
-            },
-            stroke: {
-                curve: 'straight',
-            },
-            fill: {
-                opacity: 0.3,
-            },
-            yaxis: {
-                min: 0,
-            },
-            colors: ['#DCE6EC'],
-        };
-
-        const sparkline1 = new ApexCharts(document.querySelector('#sparkline-1'), option_sparkline1);
-        sparkline1.render();
-
-        const option_sparkline2 = {
-            series: [{
-                data: [515, 519, 520, 522, 652, 810, 370, 627, 319, 630, 921],
-            }, ],
-            chart: {
-                type: 'area',
-                height: 50,
-                sparkline: {
-                    enabled: true,
-                },
-            },
-            stroke: {
-                curve: 'straight',
-            },
-            fill: {
-                opacity: 0.3,
-            },
-            yaxis: {
-                min: 0,
-            },
-            colors: ['#DCE6EC'],
-        };
-
-        const sparkline2 = new ApexCharts(document.querySelector('#sparkline-2'), option_sparkline2);
-        sparkline2.render();
-
-        const option_sparkline3 = {
-            series: [{
-                data: [15, 19, 20, 22, 33, 27, 31, 27, 19, 30, 21],
-            }, ],
-            chart: {
-                type: 'area',
-                height: 50,
-                sparkline: {
-                    enabled: true,
-                },
-            },
-            stroke: {
-                curve: 'straight',
-            },
-            fill: {
-                opacity: 0.3,
-            },
-            yaxis: {
-                min: 0,
-            },
-            colors: ['#DCE6EC'],
-        };
-
-        const sparkline3 = new ApexCharts(document.querySelector('#sparkline-3'), option_sparkline3);
-        sparkline3.render();
-    </script>
-
-@endpush
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <script src="{{ asset('tcc-dashboard/dashboard-data.js') }}"></script>
+    <script src="{{ asset('tcc-dashboard/app.js') }}"></script>
+  </body>
+</html>

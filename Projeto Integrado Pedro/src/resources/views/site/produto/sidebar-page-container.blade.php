@@ -14,7 +14,7 @@
                                     <div class="image-column col-md-6 col-sm-12">
                                         <figure class="image">
                                             <a href="{{ asset('davilla/images/'. $produto->foto_produto ) }}" class="lightbox-image" title="{{ $produto->nome_produto }}">
-                                            <img src= {{ asset('davilla/images/'. $produto->foto_produto ) }} alt="{{ $produto->nome_produto }}"><span class="icon fa fa-search"></span></a>
+                                            <img src="{{ asset('davilla/images/'. $produto->foto_produto ) }}" alt="{{ $produto->nome_produto }}"><span class="icon fa fa-search"></span></a>
                                         </figure>
                                     </div>
                                     <div class="info-column col-md-6 col-sm-12">

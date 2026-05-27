@@ -20,7 +20,7 @@
                             <h5>{{ $linha->destaque_produto == 'SIM' ? 'Off' : '' }}</h5>
                         </div>
                         <div class="image-box">
-                            <figure class="image"><img src="{{ asset("davilla/images/produto/$linha->slug_produto.png") }}" alt="{{ $linha->nome_produto }}"></figure>
+                            <figure class="image"><img src="{{ asset('davilla/images/'. $linha->foto_produto) }}" alt="{{ $linha->nome_produto }}"></figure>
                         </div>
                         <div class="pricing-svg">
                             <svg viewBox="0 0 1000 690">

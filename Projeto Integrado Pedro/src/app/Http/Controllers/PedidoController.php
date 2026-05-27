@@ -22,7 +22,9 @@ class PedidoController extends Controller
                 'slug' => $produto->slug_produto,
                 'nome' => $produto->nome_produto,
                 'preco' => (float) $produto->valor_produto,
-                'servo_num' => (int) $produto->servo_num,
+                'custo' => (float) ($produto->custo_produto ?? 0),
+                'servo' => (int) ($produto->servo_num ?? 0),
+                'servo_num' => (int) ($produto->servo_num ?? 0),
             ]);
 
         return response()->json($produtos);
@@ -139,9 +141,11 @@ class PedidoController extends Controller
 
     public function listar(Request $request): JsonResponse
     {
+        $perPage = min((int) $request->query('per_page', 20), 500);
+
         $pedidos = Pedido::with('produto')
             ->orderBy('criado_em_pedido', 'desc')
-            ->paginate(20);
+            ->paginate($perPage);
 
         return response()->json($pedidos);
     }

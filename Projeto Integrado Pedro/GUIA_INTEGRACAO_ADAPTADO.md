@@ -46,6 +46,12 @@ Por isso, a integracao foi adaptada para nao substituir o model `Produto.php` or
 - `src/resources/views/site/pedidos/sidebar-page.blade.php`
   - pagina `/pedidos` agora cria pedidos via API
 
+- `src/resources/views/admin/dash/dashboard.blade.php`
+  - dashboard do `Teste-git` integrado ao Laravel
+
+- `src/public/tcc-dashboard/`
+  - CSS, JavaScript visual e camada de dados do dashboard
+
 ## Passos para rodar no Docker
 
 Na raiz do projeto:
@@ -113,6 +119,19 @@ Dashboard:
 
 ```text
 GET http://localhost:8081/api/dashboard?periodo=mes
+```
+
+Dashboard visual integrado:
+
+```text
+http://localhost:8081/admin
+```
+
+O painel visual busca os dados em:
+
+```text
+GET http://localhost:8081/api/produtos
+GET http://localhost:8081/api/pedidos?per_page=500
 ```
 
 Pagina de pedidos:

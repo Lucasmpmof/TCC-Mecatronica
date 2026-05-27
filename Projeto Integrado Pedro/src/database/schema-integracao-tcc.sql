@@ -10,10 +10,16 @@
 -- ============================================================
 
 ALTER TABLE tbl_produto
-    ADD COLUMN IF NOT EXISTS slug_produto VARCHAR(150) NULL AFTER nome_produto,
-    ADD COLUMN IF NOT EXISTS custo_produto DECIMAL(10,2) NOT NULL DEFAULT 0.00 AFTER valor_produto,
-    ADD COLUMN IF NOT EXISTS servo_num TINYINT NULL AFTER custo_produto,
-    ADD COLUMN IF NOT EXISTS automacao_ativo BOOLEAN NOT NULL DEFAULT FALSE AFTER servo_num;
+    ADD COLUMN slug_produto VARCHAR(150) NULL AFTER nome_produto,
+    ADD COLUMN custo_produto DECIMAL(10,2) NOT NULL DEFAULT 0.00 AFTER valor_produto,
+    ADD COLUMN servo_num TINYINT NULL AFTER custo_produto,
+    ADD COLUMN automacao_ativo BOOLEAN NOT NULL DEFAULT FALSE AFTER servo_num,
+    ADD COLUMN destaque_produto VARCHAR(3) NOT NULL DEFAULT 'NAO' AFTER status_produto,
+    ADD COLUMN ordem_produto INT NOT NULL DEFAULT 0 AFTER destaque_produto;
+
+ALTER TABLE tbl_categoria
+    ADD COLUMN status_categoria VARCHAR(10) NOT NULL DEFAULT 'ATIVO' AFTER descricao_categoria,
+    ADD COLUMN ordem_categoria INT NOT NULL DEFAULT 0 AFTER status_categoria;
 
 UPDATE tbl_produto SET slug_produto = 'bolo-de-chocolate-fatia' WHERE id_produto = 1 AND (slug_produto IS NULL OR slug_produto = '');
 UPDATE tbl_produto SET slug_produto = 'bolo-red-velvet-fatia' WHERE id_produto = 2 AND (slug_produto IS NULL OR slug_produto = '');
@@ -52,5 +58,30 @@ CREATE INDEX idx_pedido_automacao_produto ON tbl_pedido_automacao(id_produto);
 UPDATE tbl_produto
 SET custo_produto = ROUND(valor_produto * 0.45, 2),
     servo_num = id_produto,
-    automacao_ativo = TRUE
+    automacao_ativo = TRUE,
+    ordem_produto = id_produto
 WHERE id_produto IN (1, 2, 3);
+
+UPDATE tbl_produto SET ordem_produto = id_produto WHERE ordem_produto = 0;
+UPDATE tbl_categoria SET ordem_categoria = id_categoria WHERE ordem_categoria = 0;
+
+-- Ajusta o dump antigo para os arquivos de imagem que existem em public/davilla/images.
+UPDATE tbl_banner SET foto_banner = 'banner/home-vitrine-the-gusta.png' WHERE id_banner = 1;
+UPDATE tbl_banner SET foto_banner = 'banner/home-encomendas-the-gusta.png' WHERE id_banner = 2;
+UPDATE tbl_banner SET foto_banner = 'banner/home-cafe-the-gusta.png' WHERE id_banner = 3;
+UPDATE tbl_banner SET foto_banner = 'banner/home-encomendas-the-gusta.png' WHERE id_banner = 4;
+UPDATE tbl_banner SET foto_banner = 'banner/home-vitrine-the-gusta.png' WHERE id_banner = 5;
+UPDATE tbl_banner SET foto_banner = 'banner/home-cafe-the-gusta.png' WHERE id_banner = 6;
+UPDATE tbl_banner SET foto_banner = 'banner/home-vitrine-the-gusta.png' WHERE id_banner = 7;
+UPDATE tbl_banner SET foto_banner = 'banner/home-encomendas-the-gusta.png' WHERE id_banner = 8;
+
+UPDATE tbl_produto SET foto_produto = 'produto/bolo-cacau-fit.png' WHERE id_produto = 1;
+UPDATE tbl_produto SET foto_produto = 'produto/bolo-banana-fit.png' WHERE id_produto = 2;
+UPDATE tbl_produto SET foto_produto = 'produto/brigadeiro-fit.png' WHERE id_produto = 3;
+UPDATE tbl_produto SET foto_produto = 'produto/caixa-4-doces-fit.png' WHERE id_produto = 4;
+UPDATE tbl_produto SET foto_produto = 'produto/torta-limao-fit.png' WHERE id_produto = 5;
+UPDATE tbl_produto SET foto_produto = 'produto/cheesecake-fit.png' WHERE id_produto = 6;
+UPDATE tbl_produto SET foto_produto = 'produto/cafe-expresso.png' WHERE id_produto = 7;
+UPDATE tbl_produto SET foto_produto = 'produto/cappuccino-cremoso.png' WHERE id_produto = 8;
+UPDATE tbl_produto SET foto_produto = 'produto/kit-presente-fit.png' WHERE id_produto = 9;
+UPDATE tbl_produto SET foto_produto = 'produto/mini-bolo-cenoura.png' WHERE id_produto = 10;
