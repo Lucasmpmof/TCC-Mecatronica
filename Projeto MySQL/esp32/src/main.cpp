@@ -155,7 +155,6 @@ bool buscarPedidoFirebase(Pedido &pedido) {
 
   Serial.print("GET Firebase /fila -> ");
   Serial.println(statusCode);
-  Serial.print("Voce é incrivel, parabéns! ");
 
   if (statusCode != 200) {
     Serial.println(http.getString());
