@@ -1,4 +1,4 @@
-# Arquitetura Proposta — TCC de Mecatrônica
+# Arquitetura do TCC de Mecatrônica
 
 ## Decisão central
 
@@ -62,15 +62,14 @@ Este repositório é a base versionada do TCC e já usa esta organização:
 TCC-Mecatronica/
   src/                      # Laravel, site, API e migrations MySQL
   firmware/
-    esp32-esteira-braco/    # simulação e diagnóstico; sem acionamento físico
     esp32-dispensa/         # consumidor Firebase para três SG90
   docker/                   # containers e configuração local
   docs/
-    tcc/                    # arquitetura, plano e guias
+    tcc/                    # arquitetura e divisão dos dois ESP32
     sara-firebase-integration.md
 ```
 
-Os sketches de bancada e dependências geradas não fazem parte da árvore versionada.
+Testes, simulações de bancada, materiais de planejamento e dependências geradas não fazem parte da árvore versionada.
 
 ## Módulos de software no Laravel
 
@@ -220,13 +219,13 @@ O firmware precisa usar uma máquina de estados não bloqueante. Evitar `delay()
 ## Ordem de implementação
 
 1. Consolidar o contrato de trabalho e os estados no Laravel.
-2. Finalizar teste automatizado de reserva e conclusão de pedido.
-3. Manter um firmware por função: um para cada ESP32.
-4. Testar um servo leve com o contrato novo.
-5. Implementar homing do NEMA 17 e testar a base sem carga.
-6. Integrar sequência física completa do braço/dispenser.
+2. Implementar a ponte entre os pedidos do site e a fila Firebase da dispensa.
+3. Concluir e versionar o firmware da esteira e do braço.
+4. Manter um firmware por função: um para cada ESP32.
+5. Implementar homing do NEMA 17 e integrar a sequência física do braço.
+6. Sincronizar estados da dispensa com o MySQL por meio da API Laravel.
 7. Adicionar dashboard de status e telemetria.
-8. Preparar modo de demonstração sem internet, mantendo Laravel e MySQL locais.
+8. Definir o modo de demonstração sem internet, mantendo Laravel e MySQL locais.
 
 ## Critério de arquitetura aprovada
 

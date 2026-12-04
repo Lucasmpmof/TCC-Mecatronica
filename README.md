@@ -31,6 +31,6 @@ Configure SARA_DEVICE_TOKEN no .env do servidor antes de conectar o serviço Fir
 
 ## TCC de Mecatrônica
 
-Este repositório reúne o site Laravel e o MySQL em `src/`, a documentação em `docs/tcc/` e os firmwares em `firmware/`. O firmware da dispensa consulta a fila Firebase `/fila`; a ponte que publicaria os pedidos atuais do site nessa fila ainda precisa ser implementada. O firmware da esteira e do braço está em simulação de fluxo e diagnóstico dos sensores, sem acionar motor ou servos.
+Este repositório reúne o site Laravel e o MySQL em `src/`, a documentação em `docs/tcc/` e o firmware da dispensa em `firmware/esp32-dispensa/`. A ponte que publicaria os pedidos atuais do site na fila Firebase `/fila` ainda precisa ser implementada. O firmware de esteira e braço não foi incluído porque a versão disponível era apenas simulação/diagnóstico, sem acionamento físico.
 
-Consulte [`docs/tcc/README.md`](docs/tcc/README.md) para o mapa dos materiais e o estado conhecido de cada parte. Os sketches temporários de teste e seus arquivos de bancada não foram incluídos.
+Consulte [`docs/tcc/README.md`](docs/tcc/README.md) para o mapa dos materiais e o estado conhecido de cada parte. Arquivos de teste, simulações e materiais internos de planejamento foram retirados da versão atual.

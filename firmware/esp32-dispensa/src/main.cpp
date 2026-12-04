@@ -12,12 +12,10 @@
 // Este firmware consome /fila no Firebase RTDB e atualiza o status do pedido.
 // O site S.A.R.A. atual salva no MySQL e expoe uma API separada; a ponte entre
 // os dois contratos ainda precisa ser implementada.
-const bool USAR_FIREBASE = true;
+const char *WIFI_SSID = "COLOQUE_SUA_REDE";
+const char *WIFI_PASSWORD = "COLOQUE_SUA_SENHA";
 
-const char *WIFI_SSID = "Wokwi-GUEST";
-const char *WIFI_PASSWORD = "";
-
-const char *FIREBASE_DATABASE_URL = "https://tcc-teste2-ddf7b-default-rtdb.firebaseio.com";
+const char *FIREBASE_DATABASE_URL = "https://COLOQUE_SEU_PROJETO-default-rtdb.firebaseio.com";
 
 // Use um token autorizado pelas regras do Firebase. Nunca use valores de exemplo
 // ou deixe a fila publica em uma demonstracao conectada a Internet.
@@ -57,7 +55,6 @@ const char *NVS_PEDIDO_KEY = "pedido_key";
 const char *NVS_FASE_KEY = "fase";
 
 unsigned long ultimaBusca = 0;
-int indicePedidoSimulado = 0;
 
 struct Pedido {
   String firebaseKey;
@@ -65,15 +62,6 @@ struct Pedido {
   int servo;
   int quantidade;
 };
-
-Pedido pedidosSimulados[] = {
-  {"simulado-1", 1, 1, 1},
-  {"simulado-2", 2, 2, 2},
-  {"simulado-3", 3, 3, 1},
-  {"simulado-4", 4, 1, 3},
-};
-
-const int TOTAL_PEDIDOS_SIMULADOS = sizeof(pedidosSimulados) / sizeof(pedidosSimulados[0]);
 
 bool firebaseAuthConfigurado() {
   String token = String(FIREBASE_AUTH);
@@ -112,7 +100,8 @@ void httpBegin(HTTPClient &http, const String &url) {
 }
 
 void conectarWiFi() {
-  if (!USAR_FIREBASE) {
+  if (String(WIFI_SSID).startsWith("COLOQUE_")) {
+    Serial.println("Configure o Wi-Fi antes de iniciar o dispositivo.");
     return;
   }
 
@@ -182,16 +171,6 @@ bool acionarServo(int numeroServo, int quantidade) {
   return true;
 }
 
-bool buscarPedidoSimulado(Pedido &pedido) {
-  if (indicePedidoSimulado >= TOTAL_PEDIDOS_SIMULADOS) {
-    return false;
-  }
-
-  pedido = pedidosSimulados[indicePedidoSimulado];
-  indicePedidoSimulado++;
-  return true;
-}
-
 bool statusDisponivel(const char *status) {
   return strcmp(status, "aguardando") == 0 || strcmp(status, "novo") == 0 || strcmp(status, "enviado_firebase") == 0;
 }
@@ -250,7 +229,7 @@ bool buscarPedidoFirebase(Pedido &pedido) {
 }
 
 bool atualizarStatusFirebase(const Pedido &pedido, const char *status, const char *erroMsg = nullptr) {
-  if (!USAR_FIREBASE || pedido.firebaseKey.length() == 0) {
+  if (pedido.firebaseKey.length() == 0) {
     return false;
   }
 
@@ -289,7 +268,7 @@ bool atualizarStatusFirebase(const Pedido &pedido, const char *status, const cha
 }
 
 void reconciliarEstadoLocal() {
-  if (!USAR_FIREBASE || !firebaseAuthConfigurado()) {
+  if (!firebaseAuthConfigurado()) {
     return;
   }
 
@@ -331,14 +310,14 @@ void setup() {
   preferencias.begin(NVS_NAMESPACE, false);
   conectarWiFi();
 
-  if (USAR_FIREBASE && !firebaseAuthConfigurado()) {
+  if (!firebaseAuthConfigurado()) {
     Serial.println("Firebase bloqueado: configure FIREBASE_AUTH com uma credencial valida.");
   }
 
   reconciliarEstadoLocal();
 
   Serial.println("ESP32 da dispensa: sistema de 3 servos iniciado.");
-  Serial.println(USAR_FIREBASE ? "Modo Firebase" : "Modo Wokwi com pedidos simulados");
+  Serial.println("Modo de operacao: fila Firebase.");
 }
 
 void loop() {
@@ -348,18 +327,18 @@ void loop() {
 
   ultimaBusca = millis();
 
-  if (USAR_FIREBASE && !firebaseAuthConfigurado()) {
+  if (!firebaseAuthConfigurado()) {
     Serial.println("Fila Firebase nao consultada: credencial ausente ou de exemplo.");
     return;
   }
 
-  if (USAR_FIREBASE && preferencias.getString(NVS_FASE_KEY, "").length() > 0) {
+  if (preferencias.getString(NVS_FASE_KEY, "").length() > 0) {
     reconciliarEstadoLocal();
     return;
   }
 
   Pedido pedido;
-  bool encontrouPedido = USAR_FIREBASE ? buscarPedidoFirebase(pedido) : buscarPedidoSimulado(pedido);
+  bool encontrouPedido = buscarPedidoFirebase(pedido);
 
   if (!encontrouPedido) {
     Serial.println("Nenhum pedido pendente.");
@@ -375,29 +354,23 @@ void loop() {
   Serial.print(" | Quantidade: ");
   Serial.println(pedido.quantidade);
 
-  if (USAR_FIREBASE && !atualizarStatusFirebase(pedido, "executando")) {
+  if (!atualizarStatusFirebase(pedido, "executando")) {
     Serial.println("Pedido nao confirmado como executando; servo nao sera acionado.");
     return;
   }
 
-  if (USAR_FIREBASE) {
-    salvarEstadoLocal(pedido.firebaseKey, "executando");
-  }
+  salvarEstadoLocal(pedido.firebaseKey, "executando");
 
   if (acionarServo(pedido.servo, pedido.quantidade)) {
-    if (USAR_FIREBASE) {
-      salvarEstadoLocal(pedido.firebaseKey, "concluido_local");
+    salvarEstadoLocal(pedido.firebaseKey, "concluido_local");
 
-      if (atualizarStatusFirebase(pedido, "concluido")) {
-        limparEstadoLocal();
-      }
+    if (atualizarStatusFirebase(pedido, "concluido")) {
+      limparEstadoLocal();
     }
   } else {
-    if (USAR_FIREBASE) {
-      salvarEstadoLocal(pedido.firebaseKey, "erro_local");
-    }
+    salvarEstadoLocal(pedido.firebaseKey, "erro_local");
 
-    if (!USAR_FIREBASE || atualizarStatusFirebase(pedido, "erro", "Servo, quantidade ou configuracao invalida")) {
+    if (atualizarStatusFirebase(pedido, "erro", "Servo, quantidade ou configuracao invalida")) {
       limparEstadoLocal();
     }
   }

@@ -1,7 +1,8 @@
-# Preparacao para o hardware real
+# Comissionamento do hardware real
 
-Este guia e a proxima etapa apos validar o pedido de ponta a ponta no Firebase
-e no Wokwi. Ele nao substitui a calibracao do mecanismo fisico.
+Use estas orientacoes ao preparar a dispensa fisica. A integracao entre o site
+S.A.R.A. e a fila Firebase ainda esta pendente; o guia nao afirma que o sistema
+foi validado de ponta a ponta.
 
 ## Alimentacao dos servos
 
@@ -11,7 +12,7 @@ e no Wokwi. Ele nao substitui a calibracao do mecanismo fisico.
   nao tera referencia confiavel.
 - Instale capacitancia proxima aos servos e protecao adequada na alimentacao
   para reduzir quedas de tensao e reinicializacoes do ESP32.
-- Teste um servo por vez antes de ligar os tres simultaneamente.
+- Energize e ajuste um servo por vez antes de ligar os tres simultaneamente.
 
 ## Conexoes atuais: ESP32 dedicado a dispensa
 
@@ -30,14 +31,12 @@ fixar o chicote, confira o pinout da placa ESP32 usada na montagem.
 2. Calibre os angulos e tempos de cada linha de `CONFIG_SERVOS` sem produto
    carregado. O sinal de repouso e enviado assim que a placa inicia: comece com
    o servo solto, sem mecanismo acoplado.
-3. Teste cada servo com um pedido simulado de quantidade 1.
-4. Teste um pedido real pela fila Firebase e confirme o status no MySQL.
-5. Simule queda de Wi-Fi e reinicializacao durante uma entrega, conferindo o
-   estado remoto e o movimento real. Uma queda entre o estado remoto e o
-   registro local pode deixar o pedido em `executando`, exigindo verificacao
-   manual. Nao suponha que o status comprove a queda de um produto.
-6. Defina um procedimento de parada de emergencia e supervisao manual durante
-   a demonstracao.
+3. Com a area livre e sob supervisao, acione um pedido controlado de quantidade
+   1 pela fila Firebase e confirme o movimento de cada compartimento.
+4. Confira o estado atualizado no Firebase. O firmware ainda nao sincroniza
+   esse estado com o MySQL do site.
+5. Defina como interromper a alimentacao e recuperar manualmente um pedido
+   interrompido. Sem sensor de queda, o estado remoto nao confirma a entrega.
 
 ## Limites atuais
 
