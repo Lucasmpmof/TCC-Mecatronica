@@ -182,9 +182,6 @@
                     @forelse ($itensPorPedido->get($pedido->id_venda, collect()) as $item)
                         <li class="pedido-card__item">
                             <span>{{ $item->nome_produto }}</span>
-                            @if (in_array($item->cor_produto, ['AZUL', 'VERMELHO', 'VERDE'], true))
-                                <span class="pedido-card__destino">Caixa {{ ucfirst(strtolower($item->cor_produto)) }}</span>
-                            @endif
                         </li>
                     @empty
                         <li class="pedido-card__item">Itens não informados.</li>

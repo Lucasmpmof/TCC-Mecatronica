@@ -26,6 +26,7 @@ Thumbs.db
 *:Zone.Identifier
 node_modules/
 **/.pio/
+/firmware/esp32-dispensa/config.local.h
 /src/vendor/
 /src/node_modules/
 /src/public/build/

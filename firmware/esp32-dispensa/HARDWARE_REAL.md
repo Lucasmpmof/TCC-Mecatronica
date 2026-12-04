@@ -1,8 +1,7 @@
 # Comissionamento do hardware real
 
-Use estas orientacoes ao preparar a dispensa fisica. A integracao entre o site
-S.A.R.A. e a fila Firebase ainda esta pendente; o guia nao afirma que o sistema
-foi validado de ponta a ponta.
+Use estas orientacoes ao preparar a dispensa fisica. A ponte entre o site e a
+fila Firebase precisa ser configurada e validada de ponta a ponta.
 
 ## Alimentacao dos servos
 
@@ -33,8 +32,7 @@ fixar o chicote, confira o pinout da placa ESP32 usada na montagem.
    o servo solto, sem mecanismo acoplado.
 3. Com a area livre e sob supervisao, acione um pedido controlado de quantidade
    1 pela fila Firebase e confirme o movimento de cada compartimento.
-4. Confira o estado atualizado no Firebase. O firmware ainda nao sincroniza
-   esse estado com o MySQL do site.
+4. Confira o estado atualizado no Firebase e, com a ponte em execucao, no site.
 5. Defina como interromper a alimentacao e recuperar manualmente um pedido
    interrompido. Sem sensor de queda, o estado remoto nao confirma a entrega.
 

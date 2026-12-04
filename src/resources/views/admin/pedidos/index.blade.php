@@ -9,8 +9,8 @@
     <div class="sara-orders-heading">
         <div>
             <span class="sara-eyebrow">FLUXO DO PROJETO</span>
-            <h1>Pedidos de triagem</h1>
-            <p>Cada solicitação acompanha o objeto desde a fila até a confirmação na caixa.</p>
+            <h1>Pedidos da dispensa</h1>
+            <p>Cada solicitação aciona o compartimento correspondente à cor escolhida.</p>
         </div>
         <span class="sara-live-label"><span></span> Atualização automática</span>
     </div>
@@ -18,8 +18,8 @@
     <section class="sara-notifications" aria-live="polite" aria-label="Notificações recentes">
         @forelse ($notificacoesRecentes as $evento)
             @if ($evento->pedido)
-                <div class="sara-notice {{ $evento->evento === 'CAIU_NA_CAIXA' ? 'sara-notice-success' : 'sara-notice-warning' }}">
-                    <i class="bi {{ $evento->evento === 'CAIU_NA_CAIXA' ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill' }}"></i>
+                <div class="sara-notice {{ in_array($evento->evento, ['CAIU_NA_CAIXA', 'COMANDO_CONCLUIDO']) ? 'sara-notice-success' : 'sara-notice-warning' }}">
+                    <i class="bi {{ in_array($evento->evento, ['CAIU_NA_CAIXA', 'COMANDO_CONCLUIDO']) ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill' }}"></i>
                     <span>{{ $evento->mensagem }}</span>
                     <small>Pedido {{ strtoupper(substr($evento->pedido->codigo_pedido, 0, 8)) }}</small>
                 </div>
@@ -27,7 +27,7 @@
         @empty
             <div class="sara-notice sara-notice-info">
                 <i class="bi bi-info-circle-fill"></i>
-                <span>As confirmações de queda aparecerão aqui quando chegarem da integração com o sensor.</span>
+                <span>As atualizações de acionamento da dispensa aparecerão aqui.</span>
             </div>
         @endforelse
     </section>
@@ -58,6 +58,10 @@
                         @php
                             $statusLabel = \App\Models\PedidoSara::STATUS_LABELS[$pedido->status_pedido] ?? $pedido->status_pedido;
                             $statusClass = match ($pedido->status_pedido) {
+                                'AGUARDANDO_DISPENSA', 'ENVIADO_DISPENSA' => 'muted',
+                                'EXECUTANDO_DISPENSA' => 'warning',
+                                'COMANDO_CONCLUIDO' => 'success',
+                                'ERRO_DISPENSA' => 'danger',
                                 'AGUARDANDO_SENSOR' => 'muted',
                                 'OBJETO_DETECTADO' => 'info',
                                 'COR_IDENTIFICADA' => 'primary',
@@ -79,12 +83,12 @@
                             <td>
                                 <span class="sara-status sara-status--{{ $statusClass }} js-pedido-status">{{ $statusLabel }}</span>
                             </td>
-                            <td class="js-pedido-notificacao">{{ $pedido->eventos->last()?->mensagem ?? 'Aguardando evento do sensor' }}</td>
+                            <td class="js-pedido-notificacao">{{ $pedido->eventos->last()?->mensagem ?? 'Aguardando a dispensa' }}</td>
                             <td>{{ $pedido->created_at?->format('d/m/Y H:i') }}</td>
                         </tr>
                     @empty
                         <tr data-empty-row="true">
-                            <td colspan="5" class="sara-empty">Ainda não há pedidos de triagem.</td>
+                            <td colspan="5" class="sara-empty">Ainda não há pedidos para a dispensa.</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -145,6 +149,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const count = document.getElementById('sara-orders-count');
     const toastList = document.getElementById('sara-toast-list');
     const statusClasses = {
+        AGUARDANDO_DISPENSA: 'muted', ENVIADO_DISPENSA: 'muted',
+        EXECUTANDO_DISPENSA: 'warning', COMANDO_CONCLUIDO: 'success', ERRO_DISPENSA: 'danger',
         AGUARDANDO_SENSOR: 'muted',
         OBJETO_DETECTADO: 'info',
         COR_IDENTIFICADA: 'primary',
@@ -202,7 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const showToast = (event) => {
         const toast = document.createElement('div');
-        toast.className = 'sara-toast' + (event.status_pedido === 'COR_DIVERGENTE' ? ' sara-toast-warning' : '');
+        toast.className = 'sara-toast' + (['COR_DIVERGENTE', 'ERRO_DISPENSA'].includes(event.status_pedido) ? ' sara-toast-warning' : '');
         toast.textContent = event.mensagem;
         toastList.appendChild(toast);
         window.setTimeout(() => toast.remove(), 9000);
@@ -229,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         badge.className = 'sara-status sara-status--' + (statusClasses[event.status_pedido] || 'muted') + ' js-pedido-status';
                     }
                     if (message) message.textContent = event.evento === 'PEDIDO_CRIADO'
-                        ? 'Aguardando evento do sensor'
+                        ? 'Aguardando a dispensa'
                         : event.mensagem;
                 }
                 if (event.notificacao) showToast(event);

@@ -8,6 +8,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class PedidoSara extends Model
 {
     public const STATUS_LABELS = [
+        'AGUARDANDO_DISPENSA' => 'Aguardando dispensa',
+        'ENVIADO_DISPENSA' => 'Enviado à dispensa',
+        'EXECUTANDO_DISPENSA' => 'Dispensa em andamento',
+        'COMANDO_CONCLUIDO' => 'Comando concluído; conferir retirada',
+        'ERRO_DISPENSA' => 'Dispensa requer conferência',
         'AGUARDANDO_SENSOR' => 'Na fila do S.A.R.A.',
         'OBJETO_DETECTADO' => 'Objeto detectado',
         'COR_IDENTIFICADA' => 'Cor identificada',

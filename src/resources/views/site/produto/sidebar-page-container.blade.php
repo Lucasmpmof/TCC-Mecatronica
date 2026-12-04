@@ -32,13 +32,12 @@
                                         <div class="details-header">
                                             <h4>{{ $produto->nome_produto }}</h4>
 
-                                            <div class="item-price">Destino: Caixa {{ ucfirst(strtolower($produto->cor_produto)) }}</div>
+                                            @if ($produto->valor_produto > 0)<div class="item-price">R$ {{ number_format($produto->valor_produto, 2, ',', '.') }}</div>@endif
                                             <div class="text">{{ $produto->descricao_produto }}</div>
                                             @include('site.produto.form-adicionar', ['produto' => $produto])
                                                                                         @if (session('pedido_sara'))
                                                 <div class="sara-order-confirmation" role="status">
-                                                    Pedido #{{ strtoupper(substr(session('pedido_sara.codigo'), 0, 8)) }} adicionado à fila.
-                                                    Status: {{ session('pedido_sara.status') }}.
+                                                    Pedido #{{ strtoupper(substr(session('pedido_sara.codigo'), 0, 8)) }} recebido.
                                                 </div>
                                             @endif
                                         </div>
@@ -50,13 +49,8 @@
                             <!--Basic Details-->
 
                             <section class="sara-process-card">
-                                <h3>Etapas da triagem</h3>
-                                <ol>
-                                    <li>O pedido entra na fila do S.A.R.A.</li>
-                                    <li>O sensor TCS3200 identifica a cor do objeto.</li>
-                                    <li>O mecanismo direciona o objeto para a caixa correspondente.</li>
-                                    <li>O sensor de queda confirma a chegada e gera a notificação no admin.</li>
-                                </ol>
+                                <h3>Como pedir</h3>
+                                <p>Escolha seu produto e clique em Fazer pedido. Você verá uma confirmação na tela.</p>
                             </section>
 
                             <!-- Related Products -->
@@ -80,7 +74,7 @@
                                             <div class="lower-content">
                                                 <h4 class="name"><a href="{{ route('cardapio.produto', $produtoRelacionado->slug_produto) }}">{{ $produtoRelacionado->nome_produto }}</a></h4>
 
-                                                <div class="price">Caixa {{ ucfirst(strtolower($produtoRelacionado->cor_produto)) }}</div>
+                                                @if ($produtoRelacionado->valor_produto > 0)<div class="price">R$ {{ number_format($produtoRelacionado->valor_produto, 2, ',', '.') }}</div>@endif
                                             </div>
                                         </div>
                                     </div>

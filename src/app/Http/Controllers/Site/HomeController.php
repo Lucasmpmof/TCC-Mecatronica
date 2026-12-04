@@ -25,7 +25,7 @@ class HomeController extends Controller
         // Busca produtos ativos da categoria
         $listaProduto = Produto::with('CategoriaProduto')
         ->where('status_produto', 'ATIVO')
-        ->whereIn('cor_produto', ['AZUL', 'VERMELHO', 'VERDE'])
+        ->whereHas('CategoriaProduto', fn ($q) => $q->where('status_categoria', 'ATIVO'))
         ->inRandomOrder()
         ->limit(8)
         ->get();

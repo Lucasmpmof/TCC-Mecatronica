@@ -6,7 +6,7 @@
         <div class="auto-container">
             <h1>Cardápio</h1>
             <ul class="page-breadcrumb">
-                <li><a href="index.html">home</a></li>
+                <li><a href="{{ route('home') }}">home</a></li>
                 <li>Cardápio</li>
             </ul>
         </div>

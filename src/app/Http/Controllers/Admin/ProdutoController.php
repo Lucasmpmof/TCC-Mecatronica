@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 use App\Models\Categoria;
 use App\Models\Produto;
@@ -13,15 +14,11 @@ class ProdutoController extends Controller
 {
     public function index()
     {
-        $produtos = Produto::whereIn('cor_produto', ['AZUL', 'VERMELHO', 'VERDE'])
-            ->orderBy('ordem_produto')
+        $produtos = Produto::orderBy('ordem_produto')
             ->get();
 
         $cores = ['AZUL' => 'Azul', 'VERMELHO' => 'Vermelho', 'VERDE' => 'Verde'];
-        $coresDisponiveis = array_diff_key(
-            $cores,
-            array_flip($produtos->pluck('cor_produto')->all())
-        );
+        $coresDisponiveis = $cores;
 
         $categoria = Categoria::where('status_categoria', 'ATIVO')
         ->orderBy('nome_categoria')
@@ -40,12 +37,12 @@ class ProdutoController extends Controller
             'tamanho_produto' => 'required|string|max:10',
             'unid_med_produto' => 'required|string|max:2',
             'valor_produto' => 'required|numeric|min:0',
-            'cor_produto' => 'required|in:AZUL,VERMELHO,VERDE|unique:tbl_produtos,cor_produto',
+            'cor_produto' => ['nullable', 'in:AZUL,VERMELHO,VERDE', Rule::unique('tbl_produtos', 'cor_produto')],
             'foto_produto' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
             'destaque_produto' => 'required|in:SIM,NAO',
             'ordem_produto' => 'required|integer',
             'status_produto' => 'required|in:ATIVO,INATIVO'
-        ]);
+        ], ['cor_produto.unique' => 'Este compartimento já está associado a outro produto. Escolha outro ou remova a associação anterior.']);
 
         $fotoProduto = $request->file('foto_produto');
         $slugProduto = Str::slug($request->nome_produto);
@@ -115,12 +112,12 @@ class ProdutoController extends Controller
             'tamanho_produto' => 'required|string|max:10',
             'unid_med_produto' => 'required|string|max:2',
             'valor_produto' => 'required|numeric|min:0',
-            'cor_produto' => 'required|in:AZUL,VERMELHO,VERDE|unique:tbl_produtos,cor_produto,' . $id . ',id_produto',
+            'cor_produto' => ['nullable', 'in:AZUL,VERMELHO,VERDE', Rule::unique('tbl_produtos', 'cor_produto')->ignore($id, 'id_produto')],
             'foto_produto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'destaque_produto' => 'required|in:SIM,NAO',
             'ordem_produto' => 'required|integer',
             'status_produto' => 'required|in:ATIVO,INATIVO'
-        ]);
+        ], ['cor_produto.unique' => 'Este compartimento já está associado a outro produto. Escolha outro ou remova a associação anterior.']);
 
         $produto = Produto::findOrFail($id);
 

@@ -10,20 +10,21 @@
 
 <div class="app-content">
     <div class="container-fluid">
+        @if ($errors->any())
+            <div class="alert alert-danger" role="alert">
+                <ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+            </div>
+        @endif
         <div class="dv-page-intro">
             <div>
                 <span class="dv-eyebrow">CATÁLOGO</span>
                 <h1>Seus produtos</h1>
-                <p>Gerencie as três caixas e seus destinos por cor.</p>
+                <p>Gerencie o cardápio e a associação interna de cada produto.</p>
             </div>
-            @if (count($coresDisponiveis) > 0)
                 <button type="button" class="btn btn-primary dv-main-action" data-bs-toggle="modal" data-bs-target="#modalNovoProduto">
                     <i class="bi bi-plus-lg"></i>
-                    Cadastrar cor disponível
+                    Cadastrar produto
                 </button>
-            @else
-                <span class="dv-muted-label">As tres cores ja estao cadastradas.</span>
-            @endif
         </div>
 
         <div class="dv-summary-grid">
@@ -105,7 +106,7 @@
                                 </td>
                                                                 <td>
                                     <span class="badge" style="background-color: {{ ['AZUL' => '#1677d2', 'VERMELHO' => '#dc3545', 'VERDE' => '#198754'][$linha->cor_produto] ?? '#6c757d' }}">
-                                        {{ $cores[$linha->cor_produto] ?? $linha->cor_produto }}
+                                        {{ $cores[$linha->cor_produto] ?? 'Não configurado' }}
                                     </span>
                                 </td>
                                 <td>{{ $linha->tamanho_produto }}</td>

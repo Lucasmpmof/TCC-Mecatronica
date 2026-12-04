@@ -20,13 +20,14 @@
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label for="cor_produto" class="form-label">Cor de destino</label>
-                                <select class="form-select" id="cor_produto" name="cor_produto" required>
+                                <label for="cor_produto" class="form-label">Compartimento interno</label>
+                                <select class="form-select" id="cor_produto" name="cor_produto">
+                                    <option value="">Não configurado</option>
                                     @foreach ($cores as $valor => $nome)
                                         <option value="{{ $valor }}" @selected($produto->cor_produto === $valor)>{{ $nome }}</option>
                                     @endforeach
                                 </select>
-                                <div class="form-text">Cada cor corresponde a uma caixa de destino.</div>
+                                <div class="form-text">Defina a cor do compartimento após confirmar a montagem. Sem associação o item não recebe pedidos.</div>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label for="id_categoria" class="form-label">Categoria</label>

@@ -3,7 +3,7 @@
 @section('content')
     <section class="page-title" style="background-image: url('{{ asset('davilla/images/img/fundo.jpg') }}');">
         <div class="auto-container">
-            <h1>Sobre o projeto</h1>
+            <h1>Sobre</h1>
         </div>
     </section>
 
@@ -40,12 +40,10 @@
     <section class="sara-about">
         <div class="auto-container">
             <div class="sara-about__intro">
-                <span class="sara-about__eyebrow">Projeto integrador</span>
-                <h2>Triagem automatizada por cores</h2>
+                <span class="sara-about__eyebrow">Conheça nossos produtos</span>
+                <h2>Sabores para compartilhar</h2>
                 <p>
-                    O S.A.R.A. é um protótipo que combina um pedido feito pelo site com sensores e mecanismos
-                    físicos para identificar a cor de um objeto e direcioná-lo à caixa correspondente.
-                    A proposta aproxima desenvolvimento web, eletrônica e automação em um único fluxo.
+                    Conheça nossos doces e bebidas, descubra seus favoritos e faça seu pedido pelo cardápio.
                 </p>
             </div>
 
@@ -53,57 +51,44 @@
                 <div class="col-lg-3 col-md-6 mb-3">
                     <article class="sara-about__card">
                         <span class="sara-about__number">1</span>
-                        <h3>Solicitação</h3>
-                        <p>O visitante escolhe uma das caixas e clica em “Adicionar à triagem”. O site registra o pedido e sua cor de destino.</p>
+                        <h3>Explore</h3>
+                        <p>Conheça as opções disponíveis no nosso cardápio.</p>
                     </article>
                 </div>
                 <div class="col-lg-3 col-md-6 mb-3">
                     <article class="sara-about__card">
                         <span class="sara-about__number">2</span>
-                        <h3>Identificação</h3>
-                        <p>O sensor TCS3200 faz a leitura RGB do objeto. O sistema compara a cor identificada com a solicitada.</p>
+                        <h3>Escolha</h3>
+                        <p>Veja os detalhes e escolha seu produto favorito.</p>
                     </article>
                 </div>
                 <div class="col-lg-3 col-md-6 mb-3">
                     <article class="sara-about__card">
                         <span class="sara-about__number">3</span>
-                        <h3>Direcionamento</h3>
-                        <p>O ESP32 coordena o mecanismo físico, formado pela esteira e pelo braço automatizado, para separar o objeto.</p>
+                        <h3>Peça</h3>
+                        <p>Faça seu pedido diretamente pela página do produto.</p>
                     </article>
                 </div>
                 <div class="col-lg-3 col-md-6 mb-3">
                     <article class="sara-about__card">
                         <span class="sara-about__number">4</span>
-                        <h3>Confirmação</h3>
-                        <p>Ao detectar a queda na caixa, o sensor envia a etapa concluída. O painel administrativo atualiza o pedido e mostra um aviso.</p>
+                        <h3>Acompanhe</h3>
+                        <p>Confira a confirmação exibida na tela após o pedido.</p>
                     </article>
                 </div>
             </div>
 
             <div class="sara-about__panel">
-                <h3>Três destinos de triagem</h3>
-                <p>Cada produto representa uma das cores usadas pelo protótipo e encaminha o objeto para a caixa correspondente.</p>
-                <div class="sara-about__colors" aria-label="Cores de destino">
-                    <span class="sara-about__color sara-about__color--blue">Azul</span>
-                    <span class="sara-about__color sara-about__color--red">Vermelho</span>
-                    <span class="sara-about__color sara-about__color--green">Verde</span>
-                </div>
+                <h3>Encontre seu sabor favorito</h3>
+                <p>Explore as opções e escolha um produto para o seu próximo momento especial.</p>
+                <a href="{{ route('cardapio.index') }}" class="theme-btn btn-style-two regular"><span></span>Ver cardápio<span></span></a>
             </div>
 
             <div class="sara-about__panel">
-                <h3>Componentes do projeto</h3>
+                <h3>Pedidos pelo site</h3>
                 <p>
-                    A aplicação web e o painel administrativo registram os pedidos e acompanham as etapas.
-                    Na parte física, o ESP32, o sensor TCS3200, a esteira, o braço automatizado e o sensor da caixa
-                    compõem o processo de identificação e separação.
+                    Veja os produtos disponíveis e envie seu pedido diretamente pela página escolhida.
                 </p>
-                <div class="sara-about__integration">
-                    <strong>Integração com Firebase em preparação</strong>
-                    <p>
-                        O site e a API já definem o formato dos pedidos e eventos. A conexão efetiva ainda depende
-                        da configuração do serviço Firebase e da ponte que encaminhará os eventos do dispositivo ao servidor.
-                    </p>
-                </div>
             </div>
         </div>
     </section>

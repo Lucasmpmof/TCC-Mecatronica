@@ -24,14 +24,13 @@ class DashController extends Controller
         $metricas = [
             'categorias' => Categoria::count(),
             'categoriasAtivas' => Categoria::where('status_categoria', 'ATIVO')->count(),
-            'produtos' => Produto::whereIn('cor_produto', ['AZUL', 'VERMELHO', 'VERDE'])->count(),
-            'produtosAtivos' => Produto::whereIn('cor_produto', ['AZUL', 'VERMELHO', 'VERDE'])->where('status_produto', 'ATIVO')->count(),
-            'produtosDestaque' => Produto::whereIn('cor_produto', ['AZUL', 'VERMELHO', 'VERDE'])->where('destaque_produto', 'SIM')->count(),
-            'produtosInativos' => Produto::whereIn('cor_produto', ['AZUL', 'VERMELHO', 'VERDE'])->where('status_produto', 'INATIVO')->count(),
+            'produtos' => Produto::count(),
+            'produtosAtivos' => Produto::where('status_produto', 'ATIVO')->count(),
+            'produtosDestaque' => Produto::where('destaque_produto', 'SIM')->count(),
+            'produtosInativos' => Produto::where('status_produto', 'INATIVO')->count(),
         ];
 
         $produtosRecentes = Produto::with('CategoriaProduto')
-            ->whereIn('cor_produto', ['AZUL', 'VERMELHO', 'VERDE'])
             ->orderByDesc('atualizado_em_produto')
             ->limit(5)
             ->get();

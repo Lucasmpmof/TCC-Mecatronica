@@ -31,9 +31,9 @@
     <div class="auto-container">
         <div class="sec-title text-center">
             <div class="divider"><img src="{{ asset('davilla/images/icons/divider_1.png') }}" alt=""></div>
-            <span class="sub-title">Apresentação do TCC</span>
-            <h2>Conheça o S.A.R.A.</h2>
-            <p>Abra os cards para ver o objetivo, os componentes e as etapas da triagem automatizada por cores.</p>
+            <span class="sub-title">Nossa vitrine</span>
+            <h2>Bem-vindo ao S.A.R.A.</h2>
+            <p>Descubra nossos sabores e veja como fazer seu pedido.</p>
         </div>
 
         <div class="row justify-content-center sara-info-grid">
@@ -41,11 +41,11 @@
                 <details class="sara-info-card">
                     <summary>
                         <span class="sara-info-card__icon" aria-hidden="true"><i class="fa fa-bullseye"></i></span>
-                        <span class="sara-info-card__heading"><strong>Objetivo do projeto</strong><small>O que o protótipo demonstra</small></span>
+                        <span class="sara-info-card__heading"><strong>Nosso cardápio</strong><small>Encontre seus favoritos</small></span>
                         <i class="fa fa-plus sara-info-card__toggle-icon" aria-hidden="true"></i>
                     </summary>
                     <div class="sara-info-card__details">
-                        <p>Automatizar a separação de objetos conforme a cor e demonstrar como um pedido feito no site pode iniciar um processo que combina software, sensores e mecanismos físicos.</p>
+                        <p>Explore os produtos disponíveis e escolha o que mais combina com seu momento.</p>
                     </div>
                 </details>
             </div>
@@ -54,11 +54,11 @@
                 <details class="sara-info-card">
                     <summary>
                         <span class="sara-info-card__icon" aria-hidden="true"><i class="fa fa-microchip"></i></span>
-                        <span class="sara-info-card__heading"><strong>Componentes físicos</strong><small>Leitura, controle e movimentação</small></span>
+                        <span class="sara-info-card__heading"><strong>Doces e delícias</strong><small>Opções para aproveitar</small></span>
                         <i class="fa fa-plus sara-info-card__toggle-icon" aria-hidden="true"></i>
                     </summary>
                     <div class="sara-info-card__details">
-                        <p>O protótipo reúne o <strong>ESP32</strong>, o sensor de cor <strong>TCS3200</strong>, uma esteira, um braço automatizado e o sensor que confirma a chegada do objeto à caixa.</p>
+                        <p>Conheça as opções que reunimos para você no cardápio.</p>
                     </div>
                 </details>
             </div>
@@ -67,11 +67,11 @@
                 <details class="sara-info-card">
                     <summary>
                         <span class="sara-info-card__icon" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                        <span class="sara-info-card__heading"><strong>Identificação por cor</strong><small>Três destinos de triagem</small></span>
+                        <span class="sara-info-card__heading"><strong>Detalhes do produto</strong><small>Saiba mais antes de escolher</small></span>
                         <i class="fa fa-plus sara-info-card__toggle-icon" aria-hidden="true"></i>
                     </summary>
                     <div class="sara-info-card__details">
-                        <p>O TCS3200 faz a leitura da cor do objeto. O sistema trabalha com três destinos: <strong>azul, vermelho e verde</strong>, cada um ligado a uma caixa do protótipo.</p>
+                        <p>Abra a página de um produto para ver sua descrição e disponibilidade.</p>
                     </div>
                 </details>
             </div>
@@ -80,11 +80,11 @@
                 <details class="sara-info-card">
                     <summary>
                         <span class="sara-info-card__icon" aria-hidden="true"><i class="fa fa-random"></i></span>
-                        <span class="sara-info-card__heading"><strong>Etapas do processo</strong><small>Do pedido à caixa</small></span>
+                        <span class="sara-info-card__heading"><strong>Como pedir</strong><small>Escolha pelo site</small></span>
                         <i class="fa fa-plus sara-info-card__toggle-icon" aria-hidden="true"></i>
                     </summary>
                     <div class="sara-info-card__details">
-                        <p>O pedido entra na fila, o objeto é detectado, sua cor é identificada e o mecanismo o direciona. A queda na caixa confirma a conclusão da solicitação.</p>
+                        <p>Na página do produto disponível, clique em Fazer pedido e acompanhe a confirmação.</p>
                     </div>
                 </details>
             </div>
@@ -93,11 +93,11 @@
                 <details class="sara-info-card">
                     <summary>
                         <span class="sara-info-card__icon" aria-hidden="true"><i class="fa fa-desktop"></i></span>
-                        <span class="sara-info-card__heading"><strong>Site e painel admin</strong><small>Acompanhamento dos pedidos</small></span>
+                        <span class="sara-info-card__heading"><strong>Seu pedido</strong><small>Confirmação na tela</small></span>
                         <i class="fa fa-plus sara-info-card__toggle-icon" aria-hidden="true"></i>
                     </summary>
                     <div class="sara-info-card__details">
-                        <p>A aplicação Laravel registra a caixa escolhida no banco. No painel administrativo, cada solicitação mostra a etapa atual; quando a queda é confirmada, aparece uma notificação.</p>
+                        <p>Após enviar a solicitação, confira a mensagem exibida na página.</p>
                     </div>
                 </details>
             </div>
@@ -106,18 +106,18 @@
                 <details class="sara-info-card">
                     <summary>
                         <span class="sara-info-card__icon" aria-hidden="true"><i class="fa fa-cloud"></i></span>
-                        <span class="sara-info-card__heading"><strong>Integração Firebase</strong><small>Próxima etapa de integração</small></span>
+                        <span class="sara-info-card__heading"><strong>Fale conosco</strong><small>Estamos à disposição</small></span>
                         <i class="fa fa-plus sara-info-card__toggle-icon" aria-hidden="true"></i>
                     </summary>
                     <div class="sara-info-card__details">
-                        <p>O site e a API já definem como receber os eventos. A conexão efetiva ainda depende da configuração do Firebase e do serviço que encaminhará os eventos do ESP32 ao servidor.</p>
+                        <p>Use a página de contato para encontrar nossos canais de atendimento.</p>
                     </div>
                 </details>
             </div>
         </div>
 
         <div class="sara-info-note">
-            <strong>Para a apresentação:</strong> o S.A.R.A. demonstra a integração entre uma aplicação web, leitura de cor e automação física. O formato dos pedidos e eventos já está definido; a integração com Firebase ainda precisa ser configurada e conectada.
+            <strong>S.A.R.A.:</strong> descubra um sabor especial para o seu dia.
         </div>
     </div>
 </section>

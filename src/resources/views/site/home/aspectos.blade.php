@@ -2,7 +2,7 @@
  @php
     $features = asset('davilla/images/img/fundo.jpg')
  @endphp
-    <div class="features-section" id="projeto-sara">
+    <div class="features-section" id="destaques">
         <div class="shape_wrapper shape_one">
             <div class="shape_inner shape_two" style="background-image: url('{{ $features }}');"><div class="overlay"></div></div>
         </div>
@@ -19,8 +19,8 @@
                             <!-- cake img -->
                             <div class="icon flaticon-technology"></div>
                         </div>
-                        <h3>O objetivo</h3>
-                        <p>Automatizar uma etapa de processos empresariais que costuma consumir tempo, usando recursos já consolidados na indústria.</p>
+                        <h3>Para você</h3>
+                        <p>Uma seleção de sabores para deixar seu dia mais gostoso.</p>
                     </div>
                 </div>
 
@@ -34,8 +34,8 @@
                             <!-- cake img -->
                             <div class="icon flaticon-food-7"></div>
                         </div>
-                        <h3>O sistema</h3>
-                        <p>Um braço automatizado e uma esteira organizam e separam objetos após programação prévia e solicitação pelo site.</p>
+                        <h3>Doces</h3>
+                        <p>Descubra opções especiais no nosso cardápio.</p>
                     </div>
                 </div>
 
@@ -49,8 +49,8 @@
                             <!-- cake img -->
                             <div class="icon flaticon-strawberry"></div>
                         </div>
-                        <h3>Leitura por cores</h3>
-                        <p>O sensor RGB identifica a cor de cada objeto. A partir dessa leitura e dos comandos do site, o braço realiza a separação.</p>
+                        <h3>Seu favorito</h3>
+                        <p>Explore os produtos e escolha o que combina com você.</p>
                     </div>
                 </div>
 
@@ -64,8 +64,8 @@
                             <!-- cake img -->
                             <div class="icon flaticon-food-1"></div>
                         </div>
-                        <h3>Resultados dos testes</h3>
-                        <p>Testes controlados demonstraram o funcionamento do sistema: capacidade de carga do braço, transporte pela esteira e separação conforme os comandos.</p>
+                        <h3>Fácil de pedir</h3>
+                        <p>Escolha um produto disponível e faça seu pedido pelo site.</p>
                     </div>
                 </div>                
             </div>

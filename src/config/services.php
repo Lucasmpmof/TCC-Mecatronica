@@ -37,6 +37,8 @@ return [
 
     'sara' => [
         'device_token' => env('SARA_DEVICE_TOKEN'),
+        'firebase_url' => env('SARA_FIREBASE_URL'),
+        'firebase_token' => env('SARA_FIREBASE_TOKEN'),
     ],
 
 ];

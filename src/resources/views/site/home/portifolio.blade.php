@@ -4,8 +4,8 @@
         <div class="sec-title text-center">
             <div class="divider"><img src="{{ asset('davilla/images/icons/divider_1.png') }}" alt=""></div>
             <span class="sub-title">Nossa Vitrine</span>
-            <h2>Caixas de separação por cor</h2>
-            <p>Conheça as três caixas de separação do S.A.R.A., identificadas pelas cores azul, vermelha e verde.</p>
+            <h2>Sabores para você</h2>
+            <p>Conheça algumas das delícias do nosso cardápio.</p>
         </div>
 
         <div class="row justify-content-center">

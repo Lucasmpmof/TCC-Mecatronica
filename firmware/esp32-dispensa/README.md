@@ -4,7 +4,7 @@ Este projeto PlatformIO controla os três SG90 da dispensa e consome pedidos da 
 
 ## Arquivos
 
-- `src/main.cpp`: controle dos servos, leitura da fila e atualização de estado.
+- `esp32-dispensa.ino`: controle dos servos, leitura da fila e atualização de estado; abra este arquivo na Arduino IDE.
 - `platformio.ini`: placa e bibliotecas usadas no firmware.
 - [`HARDWARE_REAL.md`](HARDWARE_REAL.md): alimentação, ligações e comissionamento.
 
@@ -16,9 +16,9 @@ Este projeto PlatformIO controla os três SG90 da dispensa e consome pedidos da 
 
 ## Configuração
 
-Antes de gravar o programa, configure localmente `WIFI_SSID`, `WIFI_PASSWORD`, `FIREBASE_DATABASE_URL` e `FIREBASE_AUTH` no início de `src/main.cpp`. Os valores atuais são marcadores vazios/de exemplo; o firmware não processa pedidos sem uma credencial Firebase válida. Não grave credenciais reais no Git.
+Antes de gravar o programa, copie `config.example.h` para `config.local.h` na pasta do sketch e configure nessa cópia `WIFI_SSID`, `WIFI_PASSWORD`, `FIREBASE_DATABASE_URL` e `FIREBASE_AUTH`. O arquivo local é ignorado pelo Git. Sem ele, o código usa os marcadores de exemplo e o firmware permanece bloqueado.
 
-A reserva da fila Firebase não é atômica: use somente um ESP32 como consumidor. O site S.A.R.A. atual ainda não publica na fila `/fila`; falta implementar essa ponte para que pedidos do site acionem esta dispensa.
+A reserva da fila Firebase não é atômica: use somente um ESP32 como consumidor. A ponte `php artisan sara:sincronizar-dispensa` precisa estar configurada e em execução no servidor. O firmware começa com `DISPENSA_COMISSIONADA = false`, sem ligar os servos; calibre e confira o mecanismo antes de habilitar.
 
 ## Calibração mecânica
 

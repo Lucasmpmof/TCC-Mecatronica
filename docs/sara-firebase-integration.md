@@ -1,74 +1,21 @@
-# Integração de eventos do S.A.R.A.
+# Pedidos da dispensa: Laravel, Firebase e ESP32
 
-O pedido criado pelo botão Adicionar à triagem é uma solicitação para o protótipo. Não representa venda, pagamento ou entrega. Cada pedido recebe um código UUID que deve acompanhar o objeto em todo o processo.
+A triagem dos blocos por cor é independente de pedidos. Após o bloco ser guardado, o visitante pode solicitar uma unidade da cor desejada. O Laravel registra o pedido no MySQL; a ponte o publica em `/fila` no Firebase Realtime Database; o ESP32 da dispensa aciona o servo; a ponte reflete o estado no MySQL.
 
-## Fluxo esperado
+## Configuração
 
-1. O site grava o pedido com status AGUARDANDO_SENSOR.
-2. A ponte Firebase consulta a API e publica o próximo pedido para o ESP32, incluindo o código e a cor esperada.
-3. O ESP32/TCS3200 informa OBJETO_DETECTADO.
-4. O ESP32 informa COR_IDENTIFICADA com cor igual a AZUL, VERMELHO ou VERDE.
-5. O mecanismo informa EM_DIRECIONAMENTO.
-6. O sensor da caixa informa CAIU_NA_CAIXA.
-7. A tela /admin/pedidos atualiza o status e mostra um aviso quando chega CAIU_NA_CAIXA. Ela consulta a API interna a cada cinco segundos enquanto está aberta.
+1. Instale as dependências e aplique as migrations conforme o README principal. O pedido não é uma venda nem pagamento.
+2. Configure `SARA_FIREBASE_URL` e `SARA_FIREBASE_TOKEN` no `.env` do Laravel. Use URL HTTPS do Realtime Database e uma credencial autorizada pelas regras. Os valores não devem ir ao Git. O servidor precisa acessar o Firebase.
+3. Execute `php artisan config:clear` e depois `php artisan sara:sincronizar-dispensa`. O processo deve permanecer em execução enquanto o sistema opera. Para uma única passagem use `--uma-vez`. No Docker, rode `docker compose exec php php artisan sara:sincronizar-dispensa` depois de iniciar os serviços. Use apenas uma instância, com cache compartilhado para o lock.
+4. Configure no ESP32 da dispensa o mesmo projeto Firebase, uma credencial válida e o Wi-Fi. Siga seu README, calibre os servos e habilite `DISPENSA_COMISSIONADA`. Use apenas um ESP32 consumidor.
+5. No painel administrativo, em Produtos, edite cada alimento e defina o **Compartimento interno**. Essa associação não aparece na vitrine. Produtos sem associação permanecem visíveis, mas não podem gerar pedido até sua configuração. Um compartimento só pode ser associado a um produto; se um banco antigo tiver associações duplicadas, os pedidos desses produtos serão bloqueados até corrigir o cadastro. A cor fica gravada no pedido, mesmo que o produto seja editado depois: conclua ou confira os pedidos pendentes antes de mudar a organização física. Confirme a organização e o conteúdo de cada compartimento antes de habilitar qualquer associação.
 
-Se a cor detectada não for a esperada, a API registra COR_DIVERGENTE, interrompe o avanço desse pedido e exibe um aviso no admin. Como a divergência foi registrada, a API responde HTTP 200 com status COR_DIVERGENTE; eventos fora da sequência continuam recebendo 409.
+A ponte usa a chave UUID do pedido e criação condicional no Firebase. Não recrie ou apague entradas da fila durante a operação: uma interrupção deve ser conferida manualmente para evitar duas liberações. Cores mapeadas: vermelho = servo 1, verde = servo 2, azul = servo 3. Confira se a instalação física usa essa mesma ordem.
 
-## Configuração do segredo
+Os estados atuais são `AGUARDANDO_DISPENSA`, `ENVIADO_DISPENSA`, `EXECUTANDO_DISPENSA`, `COMANDO_CONCLUIDO` e `ERRO_DISPENSA`. Sem sensor de saída, comando concluído significa que o servo terminou a sequência; não confirma a saída do objeto. Se houver reinício durante o movimento, confira o mecanismo antes de qualquer novo pedido.
 
-Defina SARA_DEVICE_TOKEN no .env do servidor Laravel e limpe o cache de configuração depois de alterar:
+Não existe controle confiável de estoque nesta versão: conferir que há bloco no compartimento antes de solicitar. Pedidos antigos com `AGUARDANDO_SENSOR` pertencem ao fluxo legado e não são enviados automaticamente. A API antiga de eventos de triagem continua apenas para compatibilidade; não use seus eventos para confirmar a dispensa.
 
-~~~bash
-php artisan config:clear
-~~~
+Em bancos onde a antiga migration RGB foi executada, ela pode ter desativado categorias e produtos alimentícios existentes. A migration atual não restaura esses estados automaticamente porque os valores anteriores não foram preservados; revise um backup ou os estados no painel antes de reativá-los.
 
-Não coloque esse token no JavaScript do site nem em repositório público. A Cloud Function do Firebase deve guardar o segredo e chamar a API Laravel no servidor. O dispositivo pode conversar com o Firebase sem conhecer o token Laravel.
-
-## Buscar a próxima solicitação
-
-~~~http
-GET /api/sara/pedidos/proximo
-Authorization: Bearer <SARA_DEVICE_TOKEN>
-Accept: application/json
-~~~
-
-Resposta quando há pedido:
-
-~~~json
-{
-  "pedido": {
-    "codigo_pedido": "UUID-DO-PEDIDO",
-    "id_pedido_sara": 14,
-    "id_produto": 2,
-    "produto": "Caixa Azul",
-    "cor": "AZUL",
-    "status": "AGUARDANDO_SENSOR"
-  }
-}
-~~~
-
-Quando a fila está vazia, pedido vem como null. O mesmo pedido continua sendo retornado enquanto estiver em processamento, até CAIU_NA_CAIXA. Assim, a ponte pode consultar novamente sem perder o código nem iniciar outro objeto antes de terminar o atual.
-
-## Enviar etapas do dispositivo
-
-~~~http
-POST /api/sara/pedidos/UUID-DO-PEDIDO/eventos
-Authorization: Bearer <SARA_DEVICE_TOKEN>
-Content-Type: application/json
-Accept: application/json
-~~~
-
-Envie os eventos nesta ordem; cor é obrigatória em COR_IDENTIFICADA e CAIU_NA_CAIXA:
-
-~~~json
-{"evento":"OBJETO_DETECTADO","id_evento_externo":"firebase-event-001"}
-{"evento":"COR_IDENTIFICADA","cor":"AZUL","id_evento_externo":"firebase-event-002"}
-{"evento":"EM_DIRECIONAMENTO","id_evento_externo":"firebase-event-003"}
-{"evento":"CAIU_NA_CAIXA","cor":"AZUL","id_evento_externo":"firebase-event-004"}
-~~~
-
-id_evento_externo deve ser estável nas tentativas repetidas do mesmo evento. Isso torna o recebimento idempotente. Eventos fora de ordem recebem 409; token ausente ou incorreto recebe 401. A API retorna 503 se SARA_DEVICE_TOKEN ainda não estiver configurado.
-
-## O que falta conectar no Firebase
-
-Criar a Cloud Function ou serviço que consulta a fila, publica o pedido no Realtime Database/Firestore usado pelo ESP32, recebe as etapas do dispositivo e encaminha cada etapa para os endpoints acima. O site já cria os pedidos, a API valida a sequência e o admin consulta os avisos; não há conexão Firebase ativa neste código.
+A ponte, o Firebase real, a rede e a montagem precisam ser testados em conjunto após a configuração. A ausência de credenciais ou a parada do processo deixa os pedidos aguardando no MySQL.

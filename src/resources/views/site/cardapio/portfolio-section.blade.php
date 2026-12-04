@@ -62,7 +62,7 @@
                                     </h3>
                                 </div>
                                 <div class="text">{{ Illuminate\Support\Str::limit($linha->descricao_produto, 10) }}</div>
-                                <div class="price">Destino: Caixa {{ ucfirst(strtolower($linha->cor_produto)) }}</div>
+                                @if ($linha->valor_produto > 0)<div class="price">R$ {{ number_format($linha->valor_produto, 2, ',', '.') }}</div>@endif
                             </div>
                         </div>
                     </div>

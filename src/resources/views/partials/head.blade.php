@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>S.A.R.A - Sistema Automatizado de Reposição e Armazenamento</title>
+<title>S.A.R.A. | Cardápio</title>
 
 <!-- Stylesheets -->
 <link href="{{ asset('davilla/css/bootstrap.css') }}" rel="stylesheet">
@@ -12,8 +12,8 @@
 
 <link href="{{ asset ('confeitaria/css/estilo.css') }}?v=20261027b" rel="stylesheet" >
 
-<link rel="shortcut icon" href="{{ asset ('davilla/images/favicon.png') }}" type="image/x-icon">
-<link rel="icon" href="{{ asset ('davilla/images/favicon.png') }}" type="image/x-icon">
+<link rel="shortcut icon" href="{{ asset('davilla/images/logoSara.png') }}" type="image/png">
+<link rel="icon" href="{{ asset('davilla/images/logoSara.png') }}" type="image/png">
 
 <!-- Responsive -->
 <meta http-equiv="X-UA-Compatible" content="IE=edge">

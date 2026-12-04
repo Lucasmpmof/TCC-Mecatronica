@@ -6,7 +6,7 @@
         <!-- Main box -->
         <div class="main-box">
             <div class="menu-box">
-                <div class="logo"><a href="{{ route('home') }}"><img src="{{ asset('davilla/images/logoSara.png') }}" alt="Logo do projeto S.A.R.A." title="S.A.R.A."></a></div>
+                <div class="logo"><a href="{{ route('home') }}"><img src="{{ asset('davilla/images/logoSara.png') }}" alt="S.A.R.A." title="S.A.R.A."></a></div>
 
                 <!--Nav Box-->
                 <div class="nav-outer clearfix">
@@ -29,7 +29,7 @@
 
                             <ul class="navigation menu-right clearfix">
 
-                                <li><a href="{{ route('sobre') }}">Sobre o projeto</a></li>
+                                <li><a href="{{ route('sobre') }}">Sobre</a></li>
                                 <li><a href="{{ route('contato') }}">Contato</a></li>
 
 
@@ -40,13 +40,6 @@
 
 
 
-                    <div class="outer-box clearfix">
-                        <div class="search-box">
-                            <a href="{{ route('admin.login') }}">
-                                <img src="{{ asset('davilla/images/img/admin.png') }}" alt="Painel ADMIN">
-                            </a>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -56,7 +49,7 @@
             <div class="auto-container clearfix">
                 <!--Logo-->
                 <div class="logo">
-                    <a href="{{ route('home') }}" title="S.A.R.A."><img src="{{ asset('davilla/images/logoSara.png') }}" alt="Logo do projeto S.A.R.A."></a>
+                    <a href="{{ route('home') }}" title="S.A.R.A."><img src="{{ asset('davilla/images/logoSara.png') }}" alt="S.A.R.A."></a>
                 </div>
 
                 <!--Nav Outer-->
@@ -71,7 +64,7 @@
 
         <!-- Mobile Header -->
         <div class="mobile-header">
-            <div class="logo"><a href="{{ route('home') }}"><img src="{{ asset('davilla/images/logoSaraDeitada.png') }}" alt="Logo do projeto S.A.R.A." title="S.A.R.A."></a></div>
+            <div class="logo"><a href="{{ route('home') }}"><img src="{{ asset('davilla/images/logoSaraDeitada.png') }}" alt="S.A.R.A." title="S.A.R.A."></a></div>
 
             <!--Nav Box-->
             <div class="nav-outer clearfix">
@@ -82,7 +75,7 @@
         <!-- Mobile Menu  -->
         <div class="mobile-menu">
             <nav class="menu-box">
-                <div class="nav-logo"><a href="{{ route('home') }}"><img src="{{ asset('davilla/images/logoSaraDeitada.png') }}" alt="Logo do projeto S.A.R.A." title="S.A.R.A."></a></div>
+                <div class="nav-logo"><a href="{{ route('home') }}"><img src="{{ asset('davilla/images/logoSaraDeitada.png') }}" alt="S.A.R.A." title="S.A.R.A."></a></div>
                 <!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header-->
             </nav>
         </div><!-- End Mobile Menu -->

@@ -18,7 +18,7 @@ class PedidosSaraController extends Controller
             ->paginate(25);
 
         $notificacoesRecentes = EventoSara::with('pedido')
-            ->whereIn('evento', ['CAIU_NA_CAIXA', 'COR_DIVERGENTE'])
+            ->whereIn('evento', ['CAIU_NA_CAIXA', 'COR_DIVERGENTE', 'COMANDO_CONCLUIDO', 'ERRO_DISPENSA'])
             ->orderByDesc('id_evento_sara')
             ->limit(5)
             ->get();
@@ -46,7 +46,7 @@ class PedidosSaraController extends Controller
             ->map(function (EventoSara $evento): array {
                 $pedido = $evento->pedido;
                 $status = match ($evento->evento) {
-                    'PEDIDO_CRIADO' => 'AGUARDANDO_SENSOR',
+                    'PEDIDO_CRIADO' => $pedido?->status_pedido ?? 'AGUARDANDO_DISPENSA',
                     'COR_DIVERGENTE' => 'COR_DIVERGENTE',
                     default => $evento->evento,
                 };
@@ -62,7 +62,7 @@ class PedidosSaraController extends Controller
                     'status_pedido' => $status,
                     'status_label' => PedidoSara::STATUS_LABELS[$status] ?? 'Atualizado',
                     'mensagem' => $evento->mensagem,
-                    'notificacao' => in_array($evento->evento, ['CAIU_NA_CAIXA', 'COR_DIVERGENTE'], true),
+                    'notificacao' => in_array($evento->evento, ['CAIU_NA_CAIXA', 'COR_DIVERGENTE', 'COMANDO_CONCLUIDO', 'ERRO_DISPENSA'], true),
                 ];
             })
             ->values();
