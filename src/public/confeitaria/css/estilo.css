@@ -1,0 +1,164 @@
+:root{
+    --azul-principal: #00bbf1;
+    --laranja-principal: #071a2b;
+    --branco: #FFFFFF;
+    --texto: #17202B;
+}
+
+ .menu-wave{
+    background-color: var(--branco);
+ }
+
+.logo{
+    width: 200px;
+}
+
+.search-box{
+    margin-left: 10px;
+    position:relative;
+    top: 5px;
+}
+
+.logo img {
+    margin-top: 20px;
+    width: 100%;
+    margin-left: -14px;
+    background-color: #fff;
+    border-radius: 100px;
+}
+
+.sticky-header .logo img {
+    margin-top: -10px;
+    width: 40%;
+    margin-left: 50px;
+}
+
+.footer-logo img{
+    max-width: 70%;
+    background-color: var(--branco);
+    border-radius: 80px;
+
+}
+
+.service-block .image img {
+    height: stretch;
+}
+
+
+.theme-btn.large {
+    width: 350px;
+}
+
+.service-block .image img {
+   height: stretch;
+}
+
+.call-to-action a{
+    color: var(--branco) ;
+}
+
+.portfolio-block .portfolio-hover h3 a{
+    color: var(--texto);
+}
+
+.pricing-table .image-box .image img {
+    border-radius: 100px;
+}
+
+.about-section-two.alternate{
+    background-color: var(--branco);
+}
+
+.scroll-to-top.scroll-to-target{
+    color: var(--laranja-principal)
+}
+
+.call-to-action{
+    background-color: var(--branco);
+}
+
+.login-box .login-logo img{
+    height: 100px;
+    width: 100px;
+}
+
+.login-card-body{
+    border-radius: 25px;
+}
+
+.main-header .main-box .logo{
+    width: 160px;
+    margin-left: -80px;
+}
+
+.main-header .main-box .logo img{
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 140px;
+    margin: 8px 0 0;
+    padding: 4px;
+    border-radius: 14px;
+    object-fit: contain;
+    box-sizing: border-box;
+}
+
+@media (max-width: 1023px){
+    .mobile-header .logo{
+        width: 160px;
+    }
+
+    .mobile-header .logo img{
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 64px;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+        object-fit: contain;
+        box-sizing: border-box;
+    }
+
+    .mobile-menu .nav-logo img{
+        width: 160px;
+        max-width: 100%;
+        height: auto;
+        max-height: 64px;
+        border-radius: 0;
+        background: transparent;
+        object-fit: contain;
+    }
+}
+
+.sticky-header .logo{
+    top: 8px;
+    width: 160px;
+    margin-left: -80px;
+}
+
+.sticky-header .logo img{
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 56px;
+    margin: 0;
+    padding: 3px;
+    border-radius: 10px;
+    object-fit: contain;
+    box-sizing: border-box;
+}
+
+.footer-logo img{
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    max-height: 160px;
+    margin: 0 auto;
+    padding: 5px;
+    border-radius: 14px;
+    object-fit: contain;
+    box-sizing: border-box;
+}

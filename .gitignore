@@ -1,12 +1,36 @@
-api/.env
-api/.venv/
-Projeto MySQL/api/.env
-Projeto MySQL/api/.venv/
-Projeto Integrado Pedro/src/vendor/
-Projeto Integrado Pedro/src/node_modules/
-Projeto Integrado Pedro/src/.env
-Projeto Integrado Pedro/src/storage/logs/
-Projeto Integrado Pedro/src/bootstrap/cache/*.php
-__pycache__/
-*.pyc
 *.log
+.DS_Store
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+Thumbs.db
+*:Zone.Identifier
+node_modules/
+**/.pio/
+/src/vendor/
+/src/node_modules/
+/src/public/build/
+/src/public/hot
+/src/public/storage
+/src/storage/*.key
+/src/storage/logs/*.log
+/backup/*.sql

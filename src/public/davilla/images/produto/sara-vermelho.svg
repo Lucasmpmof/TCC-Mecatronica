@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" role="img" aria-labelledby="title">
+  <title id="title">Caixa VERMELHO do projeto SARA</title>
+  <rect width="600" height="500" rx="28" fill="#f5f7fa"/>
+  <ellipse cx="300" cy="395" rx="175" ry="28" fill="#d9dee5"/>
+  <path d="M160 205 300 130l140 75v160l-140 75-140-75z" fill="#dc3545"/>
+  <path d="M300 130v150l140-75z" fill="#ffffff" fill-opacity=".24"/>
+  <path d="M160 205v160l140-85V130z" fill="#000000" fill-opacity=".12"/>
+  <path d="M300 280v160l140-75V205z" fill="#000000" fill-opacity=".2"/>
+  <path d="m160 205 140 75 140-75M300 280v160" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="7"/>
+  <text x="300" y="475" text-anchor="middle" fill="#243144" font-family="Arial,sans-serif" font-size="24" font-weight="700">DESTINO VERMELHO</text>
+</svg>

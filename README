@@ -1,6 +1,0 @@
-to run this, go to Power Shell and run this
-cd "C:\Users\Pichau\Documents\TCC Programação Mecatronica\Projeto Integrado Pedro"
-docker compose up -d
-
-For stop the site, enter:
-docker compose down
