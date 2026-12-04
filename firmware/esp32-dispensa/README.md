@@ -1,6 +1,6 @@
 # Firmware do ESP32 da dispensa
 
-Este projeto PlatformIO controla os três SG90 da dispensa e consome pedidos da fila Firebase `/fila`.
+Este sketch, aberto na Arduino IDE ou no PlatformIO, controla os três SG90 da dispensa e consome pedidos da fila Firebase `/fila`.
 
 ## Arquivos
 
