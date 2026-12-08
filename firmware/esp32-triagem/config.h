@@ -7,7 +7,7 @@ constexpr bool COMISSIONADO = false;
 constexpr int PINOS_SERVO[4] = {23, 5, 13, 12};
 constexpr int TRIG = 18, ECHO = 19;
 constexpr int ENA = 25, IN1 = 26, IN2 = 17;
-constexpr int TCS_S0 = 13, TCS_S1 = 27, TCS_S2 = 14, TCS_S3 = 32, TCS_OUT = 35;
+constexpr int TCS_S0 = 36, TCS_S1 = 34, TCS_S2 = 4, TCS_S3 = 16, TCS_OUT = 14;
 
 constexpr float DISTANCIA_ENTRADA_CM = 40;
 constexpr float DISTANCIA_PARADA_CM = 8;
