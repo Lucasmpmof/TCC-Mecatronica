@@ -5,8 +5,8 @@ constexpr bool COMISSIONADO = false;
 
 // Mesmos pinos do teste do braço: base, extensão, altura e garra.
 constexpr int PINOS_SERVO[4] = {15, 2, 5, 19};
-constexpr int TRIG = 18, ECHO = 21;
-constexpr int ENA = 26, IN1 = 23, IN2 = 22;
+constexpr int TRIG = 18, ECHO = 19;
+constexpr int ENA = 25, IN1 = 26, IN2 = 17;
 constexpr int TCS_S0 = 13, TCS_S1 = 27, TCS_S2 = 14, TCS_S3 = 32, TCS_OUT = 35;
 
 constexpr float DISTANCIA_ENTRADA_CM = 40;
